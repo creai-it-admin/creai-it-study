@@ -9,8 +9,8 @@ import {PracticeChat} from './PracticeChat';
 import {PracticeLog} from './PracticeLog';
 
 function Snapshot({snapshot,fields}:{snapshot:ActivitySnapshot;fields:NonNullable<ActivityData['form']>['fields']}){return <div className="space-y-5">{fields.filter(f=>f.stage==='before').map(f=><div key={f.id}><h4 className="mb-1 text-xs font-medium text-ink-2">{f.question}</h4><ResultText text={snapshot.answers[f.id]??''}/></div>)}<div className="border-t border-line pt-4"><h4 className="mb-2 text-xs font-medium text-ink-2">사례·첫 결과 · 텍스트 또는 링크</h4><ResultText text={snapshot.result}/></div></div>}
-export function ActivityWorkspace({id,reviewUser}:{id:string;reviewUser?:string}){
- const {data,error,refresh}=useActivity(id);
+export function ActivityWorkspace({id,reviewUser,initialData}:{id:string;reviewUser?:string;initialData?:ActivityData}){
+ const {data,error,refresh}=useActivity(id,initialData);
  const [answers,setAnswers]=useState<Record<string,string>>({}),[ready,setReady]=useState(false),[tab,setTab]=useState(reviewUser?'peers':'mine');
  const [pending,setPending]=useState<{intent:'share'|'complete';version:string}|null>(null);
  const [save,setSave]=useState('idle'),[saveError,setSaveError]=useState(''),[localError,setLocalError]=useState(false);

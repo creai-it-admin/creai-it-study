@@ -43,7 +43,7 @@ test('material reader scopes IDs to accessible sessions and serves sandboxed HTM
  const api=load('app/api/sessions/[id]/deck/route.ts',{'@/lib/auth':{requireUser:async()=>user},'@/lib/study-access':{sessionAccessWhere},'@/lib/prisma':{prisma:{studySession:{findFirst:async({where,select}:any)=>{
   assert.equal(where.id,'week1');assert.equal(where.study.members.some.userId,'member');assert.equal(where.weekNo.gt,0);
   return {deckPath:path,materials:select.materials.where.id==='talk'?[{path}]:[]};
- }}}},'@/lib/storage':{validDeckPath,DECK_CSP,downloadMedia:async()=>{downloads++;return new Blob(['<html>Talk</html>']);}}});
+ }}}},'@/lib/storage':{validDeckPath,DECK_CSP,streamMedia:async()=>{downloads++;return new Blob(['<html>Talk</html>']).stream();}}});
  const get=(id:string)=>api.GET(new Request(`http://localhost/api?material=${id}`),{params:Promise.resolve({id:'week1'})});
  assert.equal((await get('another-session-material')).status,404);assert.equal(downloads,0);
  const result=await get('talk');assert.equal(result.status,200);assert.equal(await result.text(),'<html>Talk</html>');assert.equal(result.headers.get('Cache-Control'),'private, no-store');assert.equal(result.headers.get('Content-Security-Policy'),DECK_CSP);

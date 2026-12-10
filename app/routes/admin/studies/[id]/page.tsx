@@ -9,7 +9,20 @@ export const dynamic='force-dynamic';
 export default async function StudyPage({params}:{params:Promise<{id:string}>}){
  if(!await requireAdmin())redirect('/routes/login');
  const {id}=await params;
- const study=await prisma.study.findUnique({where:{id},include:{sessions:{orderBy:{weekNo:'asc'},include:{materials:{select:materialSelect,orderBy:{createdAt:'asc'}},formDef:{include:{_count:{select:{fields:true}}}}}}}});
+ const study=await prisma.study.findUnique({
+  where:{id},
+  select:{
+   id:true,name:true,otPath:true,
+   sessions:{
+    orderBy:{weekNo:'asc'},
+    select:{
+     id:true,weekNo:true,date:true,status:true,deckPath:true,
+     materials:{select:materialSelect,orderBy:{createdAt:'asc'}},
+     formDef:{select:{_count:{select:{fields:true}}}},
+    },
+   },
+  },
+ });
  if(!study)notFound();
  const row=(session:typeof study.sessions[number])=><SessionRow key={session.id} id={session.id} weekNo={session.weekNo} date={session.date.toISOString()} status={session.status} deckPath={session.deckPath} materials={session.materials} fieldCount={session.formDef?._count.fields??0}/>;
  return <main className="mx-auto max-w-4xl px-5 py-8">

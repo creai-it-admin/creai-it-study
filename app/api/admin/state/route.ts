@@ -22,18 +22,39 @@ export async function GET(req: Request) {
 
   const s = await prisma.studySession.findUnique({
     where: { id },
-    include: {
-      study:true,
-      _count:{select:{materials:true}},
+    select: {
+      id: true,
+      studyId: true,
+      weekNo: true,
+      status: true,
+      sharingOpen: true,
+      deckPath: true,
+      recordingState: true,
+      recorderKey: true,
+      study: { select: { name: true } },
+      _count: { select: { materials: true } },
       formDef: {
-        include: {
-          fields: { orderBy: { order: "asc" } },
+        select: {
+          topicMd: true,
+          fields: { orderBy: { order: "asc" }, select: { id: true, order: true, question: true } },
           submissions: {
-            include: { answers: true, user: { select: { id: true, name: true, email: true } } },
+            select: {
+              userId: true,
+              status: true,
+              answers: { select: { formFieldId: true, text: true } },
+              user: { select: { id: true, name: true, email: true } },
+            },
           },
         },
       },
-      attendances: { include: { user: { select: { id: true, name: true, email: true } } } },
+      attendances: {
+        select: {
+          userId: true,
+          state: true,
+          firstSeenAt: true,
+          user: { select: { id: true, name: true, email: true } },
+        },
+      },
     },
   });
   if (!s) return NextResponse.json({ error: "not found" }, { status: 404 });

@@ -13,11 +13,14 @@ export default async function DeckPage({searchParams}:{searchParams:Promise<{ses
  const user=await requireUser();if(!user)redirect('/routes/login');
  const {session:requestedId,material:materialId}=await searchParams;
  const id=requestedId??(await getRunningSession(user))?.id;
- const session=id?await prisma.studySession.findFirst({where:{id,...sessionAccessWhere(user)},include:{study:true,materials:{select:materialSelect,orderBy:[{kind:'asc'},{createdAt:'asc'},{id:'asc'}]}}}):null;
+ const [header,session]=await Promise.all([
+  Header(),
+  id?prisma.studySession.findFirst({where:{id,...sessionAccessWhere(user)},select:{id:true,studyId:true,weekNo:true,deckPath:true,study:{select:{name:true}},materials:{select:materialSelect,orderBy:[{kind:'asc'},{createdAt:'asc'},{id:'asc'}]}}}):Promise.resolve(null),
+ ]);
  if(requestedId&&!session)notFound();
  const selected=materialId?session?.materials.find(m=>m.id===materialId):session?.materials[0];
  if(materialId&&!selected)notFound();
- return <>{await Header()}<main className="mx-auto max-w-7xl px-5 py-6"><DeckFrame>
+ return <>{header}<main className="mx-auto max-w-7xl px-5 py-6"><DeckFrame>
   {session&&<div className="mb-4 flex flex-wrap items-center justify-between gap-3"><h1 className="text-lg font-semibold">{session.study.name} · {session.weekNo===0?'리허설':`${session.weekNo}주차`} 자료</h1><Link className="btn" href={user.roles.includes('admin')?`/routes/admin/studies/${session.studyId}`:'/routes/home'}>회차 목록</Link></div>}
   {!!session?.materials.length&&<nav aria-label="회차 자료 선택" className="mb-4 grid gap-3 sm:grid-cols-2">{(['education','presentation'] as const).map(kind=>{
    const items=session.materials.filter(m=>m.kind===kind);if(!items.length)return null;

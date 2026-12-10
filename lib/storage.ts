@@ -1,11 +1,15 @@
 import {randomUUID} from 'node:crypto';
-import {createClient} from '@supabase/supabase-js';
+import {createClient,type SupabaseClient} from '@supabase/supabase-js';
 export const MAX_DECK_BYTES=20*1024*1024;
 export const MAX_AUDIO_BYTES=20*1024*1024;
+let cachedStorage:{url:string;key:string;client:SupabaseClient}|null=null;
 export function storageClient(){
  const url=process.env.SUPABASE_URL,key=process.env.SUPABASE_SERVICE_ROLE_KEY;
  if(!url||!key)throw Error('저장소 설정을 확인해 주세요.');
- return createClient(url,key,{auth:{persistSession:false}});
+ if(cachedStorage&&cachedStorage.url===url&&cachedStorage.key===key)return cachedStorage.client;
+ const client=createClient(url,key,{auth:{persistSession:false}});
+ cachedStorage={url,key,client};
+ return client;
 }
 export const mediaBucket=()=>process.env.SUPABASE_MEDIA_BUCKET?.trim()||'study-media';
 export async function createPrivateUpload(path:string){
@@ -20,6 +24,11 @@ export async function objectInfo(path:string){
 }
 export async function downloadMedia(path:string){
  const {data,error}=await storageClient().storage.from(mediaBucket()).download(path);
+ if(error||!data)throw Error('저장된 자료를 읽지 못했습니다.');
+ return data;
+}
+export async function streamMedia(path:string){
+ const {data,error}=await storageClient().storage.from(mediaBucket()).download(path).asStream();
  if(error||!data)throw Error('저장된 자료를 읽지 못했습니다.');
  return data;
 }

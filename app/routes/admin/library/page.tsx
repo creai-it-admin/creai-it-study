@@ -20,15 +20,19 @@ export default async function LibraryPage({searchParams}:{searchParams:Promise<{
  const q=await searchParams;
  const week=q.week!==undefined&&/^[0-4]$/.test(q.week)?Number(q.week):undefined;
  const page=Math.max(1,Math.min(10000,Math.floor(Number(q.page))||1));
- const groups=await prisma.libraryAsset.groupBy({by:['cohortNo'],orderBy:{cohortNo:'desc'}});
- const latest=Math.max(2,...groups.map(g=>g.cohortNo));
- const cohort=q.cohort && /^\d+$/.test(q.cohort) && Number(q.cohort)<=2147483647
-  ? Number(q.cohort) : (week!==undefined?1:latest);
- const cohorts=[...new Set([1,2,...groups.map(g=>g.cohortNo),cohort])].sort((a,b)=>b-a);
- const assets=await prisma.libraryAsset.findMany({
-  where:{cohortNo:cohort,weekNo:week},orderBy:[{weekNo:'asc'},{createdAt:'desc'},{id:'desc'}],
-  skip:(page-1)*24,take:25,include:{versions:{orderBy:{number:'desc'},take:1}},
+ const explicitCohort=q.cohort && /^\d+$/.test(q.cohort) && Number(q.cohort)<=2147483647 ? Number(q.cohort) : (week!==undefined?1:null);
+ const loadAssets=(cohortNo:number)=>prisma.libraryAsset.findMany({
+  where:{cohortNo,weekNo:week},orderBy:[{weekNo:'asc'},{createdAt:'desc'},{id:'desc'}],
+  skip:(page-1)*24,take:25,select:{id:true,weekNo:true,versionCount:true,title:true,versions:{orderBy:{number:'desc'},take:1,select:{note:true}}},
  });
+ const groupsPromise=prisma.libraryAsset.groupBy({by:['cohortNo'],orderBy:{cohortNo:'desc'}});
+ const [groups,prefetchedAssets]=explicitCohort!==null
+  ? await Promise.all([groupsPromise,loadAssets(explicitCohort)])
+  : [await groupsPromise,null];
+ const latest=Math.max(2,...groups.map(g=>g.cohortNo));
+ const cohort=explicitCohort??latest;
+ const cohorts=[...new Set([1,2,...groups.map(g=>g.cohortNo),cohort])].sort((a,b)=>b-a);
+ const assets=prefetchedAssets??await loadAssets(cohort);
  return <main className="mx-auto max-w-5xl px-5 py-8">
   <Link className="text-sm text-accent-strong" href="/routes/admin">← 스터디 관리</Link>
   <h1 className="mt-4 text-2xl font-semibold">공통 자료실</h1>

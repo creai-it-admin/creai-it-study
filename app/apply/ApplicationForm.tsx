@@ -1,11 +1,13 @@
 'use client';
-import { useRef, useState, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
 import Link from 'next/link';
 import { koreaToday, TIME_BLOCKS } from '@/lib/education-applications';
 import styles from './apply.module.css';
 
 export default function ApplicationForm() {
+  const [today, setToday] = useState<string | undefined>(undefined);
   const [blocks, setBlocks] = useState<string[]>([]);
+  useEffect(() => { setToday(koreaToday()); }, []);
   const [start, setStart] = useState('');
   const [busy, setBusy] = useState(false);
   const [done, setDone] = useState(false);
@@ -38,13 +40,13 @@ export default function ApplicationForm() {
     <fieldset disabled={busy} className={styles.section}><legend><span>01</span> 기본 정보</legend><p className={styles.note}>모든 항목을 입력해 주세요.</p>
       <div className={styles.twoColumns}>
         <label>이름<input className="field" name="name" autoComplete="name" placeholder="홍길동" required maxLength={50} aria-invalid={fieldError('name')} /></label>
-        <label>생년월일<input className="field" name="birthDate" type="date" autoComplete="bday" required min="1900-01-01" max={koreaToday()} aria-invalid={fieldError('birthDate')} /></label>
+        <label>생년월일<input className="field" name="birthDate" type="date" autoComplete="bday" required min="1900-01-01" max={today} aria-invalid={fieldError('birthDate')} /></label>
       </div>
       <label>휴대전화 번호<input className="field" name="phone" type="tel" autoComplete="tel" placeholder="010-1234-5678" required maxLength={20} aria-invalid={fieldError('phone')} /><small>코호트 일정과 참여 안내를 받을 번호를 적어 주세요.</small></label>
       <label>알게 된 경로<input className="field" name="referral" placeholder="예: 지인 추천, 인스타그램, 링크드인" required maxLength={100} aria-invalid={fieldError('referral')} /></label>
     </fieldset>
     <fieldset disabled={busy} className={styles.section}><legend><span>02</span> 참여 가능한 일정</legend>
-      <label>시작 가능일<input className="field" name="availableFrom" type="date" min={koreaToday()} value={start} onChange={e => setStart(e.target.value)} required aria-invalid={fieldError('availableFrom')} aria-describedby="start-help" /><small id="start-help">이 날짜 이후에 시작하는 코호트에 참여할 수 있다는 뜻입니다. 실제 개강일은 별도로 안내합니다.</small></label>
+      <label>시작 가능일<input className="field" name="availableFrom" type="date" min={today} value={start} onChange={e => setStart(e.target.value)} required aria-invalid={fieldError('availableFrom')} aria-describedby="start-help" /><small id="start-help">이 날짜 이후에 시작하는 코호트에 참여할 수 있다는 뜻입니다. 실제 개강일은 별도로 안내합니다.</small></label>
       <fieldset className={styles.times}><legend>참여 가능한 시간대 <small>복수 선택 가능</small></legend><p id="time-help">4주 동안 참여 가능한 요일·시간대를 모두 골라 주세요. 토요일과 일요일 모두 선택할 수 있으며, 선택한 시간대 중 하나로 편성합니다.</p>{(['토요일', '일요일'] as const).map(day => <fieldset key={day} className={styles.dayGroup}><legend>{day}</legend><div className={styles.blocks}>{TIME_BLOCKS.filter(block => block.day === day).map(block => <label key={block.value} className={`${styles.block} ${blocks.includes(block.value) ? styles.selected : ''}`}><input type="checkbox" name="timeBlocks" aria-label={block.label} value={block.value} checked={blocks.includes(block.value)} onChange={e => setBlocks(prev => e.target.checked ? [...prev, block.value] : prev.filter(v => v !== block.value))} aria-describedby="time-help" /><span><small>{block.period}</small><strong>{block.time}</strong></span></label>)}</div></fieldset>)}</fieldset>
     </fieldset>
     <section className={styles.rules} aria-labelledby="rules-title"><h3 id="rules-title">참여 전에 알아 두세요</h3><ul>

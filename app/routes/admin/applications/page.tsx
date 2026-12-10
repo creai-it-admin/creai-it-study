@@ -14,10 +14,16 @@ export default async function ApplicationsPage({ searchParams }: { searchParams:
   const block = TIME_BLOCKS.some(b => b.value === params.block) ? params.block! : '';
   const start = typeof params.start === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(params.start) && Number.isFinite(Date.parse(params.start)) ? params.start : '';
   const where: Prisma.EducationApplicationWhereInput = { ...(block ? { timeBlocks: { has: block } } : {}), ...(start ? { availableFrom: { lte: new Date(start + 'T00:00:00Z') } } : {}) };
-  const count = await prisma.educationApplication.count({ where });
+  const requestedPage = Math.max(1, Math.floor(Number(params.page) || 1));
+  const [count, firstBatch] = await Promise.all([
+    prisma.educationApplication.count({ where }),
+    prisma.educationApplication.findMany({ where, orderBy: [{ createdAt: 'desc' }, { id: 'desc' }], take: 50, skip: (requestedPage - 1) * 50 }),
+  ]);
   const pages = Math.max(1, Math.ceil(count / 50));
-  const page = Math.min(pages, Math.max(1, Math.floor(Number(params.page) || 1)));
-  const applications = await prisma.educationApplication.findMany({ where, orderBy: [{ createdAt: 'desc' }, { id: 'desc' }], take: 50, skip: (page - 1) * 50 });
+  const page = Math.min(pages, requestedPage);
+  const applications = page === requestedPage
+    ? firstBatch
+    : await prisma.educationApplication.findMany({ where, orderBy: [{ createdAt: 'desc' }, { id: 'desc' }], take: 50, skip: (page - 1) * 50 });
   const pageUrl = (value: number) => '/routes/admin/applications?' + new URLSearchParams({ block, start, page: String(value) });
   return <main className="mx-auto max-w-6xl px-5 py-8">
     <Link className="text-sm text-ink-2" href="/routes/admin">← 스터디 관리</Link>

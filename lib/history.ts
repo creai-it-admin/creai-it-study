@@ -5,18 +5,27 @@ export function getMySubmissions(userId: string, roles: readonly string[] = []) 
   return prisma.submission.findMany({
     where: { userId, status: "submitted", formDef: { session: { status: "closed", ...sessionVisibilityWhere({roles}) } } },
     orderBy: [{ formDef: { session: { date: "asc" } } }, { submittedAt: "asc" }],
-    include: { answers: true, formDef: { include: { fields: { orderBy: { order: "asc" } }, session: {include:{study:true}} } } },
+    select: {
+      id: true, status: true, submittedAt: true,
+      answers: { select: { formFieldId: true, text: true } },
+      formDef: {
+        select: {
+          fields: { orderBy: { order: "asc" }, select: { id: true, order: true, question: true } },
+          session: { select: { id: true, weekNo: true, date: true, study: { select: { name: true } } } },
+        },
+      },
+    },
   });
 }
 
 export function getClosedSessionResults(studyId?:string) {
   return prisma.studySession.findMany({
     where: { status: "closed", ...(studyId?{studyId}:{}) }, orderBy: [{ date: "asc" }, { weekNo: "asc" }],
-    include: {
-      study: true,
-      recordingParts: {select:{durationMs:true,uploadedAt:true}},
-      attendances: { include: { user: { select: { id: true, name: true, email: true } } } },
-      formDef: { include: { submissions: {
+    select: {
+      id: true, weekNo: true, startedAt: true, endedAt: true,
+      study: { select: { name: true } },
+      attendances: { select: { userId: true, state: true, firstSeenAt: true, user: { select: { id: true, name: true, email: true } } } },
+      formDef: { select: { submissions: {
         select: { userId: true, status: true, submittedAt: true, user: { select: { id: true, name: true, email: true } } },
       } } },
     },

@@ -9,9 +9,25 @@ export const dynamic = "force-dynamic";
 export default async function SessionPreparation({ params }: { params: Promise<{ id: string }> }) {
   if (!await requireAdmin()) redirect("/routes/admin");
   const { id } = await params;
-  const session = await prisma.studySession.findUnique({ where: { id }, include: { study:true,
-    formDef: { include: { fields: { orderBy: { order: "asc" } }, _count: { select: { submissions: true } } } },
-  } });
+  const session = await prisma.studySession.findUnique({
+    where: { id },
+    select: {
+      studyId: true,
+      weekNo: true,
+      status: true,
+      activityStatus: true,
+      study: { select: { name: true } },
+      formDef: {
+        select: {
+          topicMd: true,
+          agentMd: true,
+          agentWebSearch: true,
+          fields: { orderBy: { order: "asc" }, select: { id: true, order: true, question: true, stage: true } },
+          _count: { select: { submissions: true } },
+        },
+      },
+    },
+  });
   if (!session) notFound();
   return <main className="mx-auto max-w-4xl px-5 py-8">
     <Link href={`/routes/admin/studies/${session.studyId}`} className="text-[13px] text-accent-strong">{session.study.name} 회차 목록</Link>

@@ -7,7 +7,7 @@ import ApplyIntroFilm from './ApplyIntroFilm';
 import styles from './apply.module.css';
 // 링크 미리보기(여울 모집 카드)는 app/layout.tsx의 기본값을 그대로 쓴다.
 export const metadata: Metadata = { title: '참가 신청 · CREAI+IT EDU', description: '시작 가능한 일정과 토요일·일요일 시간대를 알려 주세요. CREAI+IT EDU의 다음 코호트를 함께 구성합니다.' };
-export const dynamic = 'force-dynamic';
+export const revalidate = 3600;
 
 const weeks = [
   ['1주', 'AI와 함께 일을 설계하기', '모든 일을 AI 에이전트와 함께 한다는 전제로 일을 짭니다. 첫 주부터 사이트 만들기 같은 일을 직접 해 봅니다.'],

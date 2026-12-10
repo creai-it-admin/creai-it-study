@@ -1,17 +1,26 @@
-import { DECK_CSP, downloadMedia } from '@/lib/storage';
+import { DECK_CSP, streamMedia } from '@/lib/storage';
 
 // Publish only the reviewed Foundation OT v2 requested for the application page.
 // Later admin uploads remain private until explicitly selected for publication.
 const PUBLIC_OT_PATH = 'library/211cc024-1c22-4e1d-9c55-a9bd55f662a1/decks/72c9bb61-3c03-4639-bc21-85170084fbdf.html';
+const PUBLIC_OT_ETAG = '"ot-72c9bb61-3c03-4639-bc21-85170084fbdf"';
+const CACHE_CONTROL = 'public, max-age=3600, s-maxage=86400, stale-while-revalidate=604800';
 
-export async function GET() {
+export async function GET(req: Request) {
+  if (req.headers.get('if-none-match') === PUBLIC_OT_ETAG) {
+    return new Response(null, {
+      status: 304,
+      headers: { ETag: PUBLIC_OT_ETAG, 'Cache-Control': CACHE_CONTROL },
+    });
+  }
   try {
-    const html = await downloadMedia(PUBLIC_OT_PATH);
-    return new Response(html.stream(), {
+    const stream = await streamMedia(PUBLIC_OT_PATH);
+    return new Response(stream, {
       headers: {
         'Content-Type': 'text/html; charset=utf-8',
         'Content-Security-Policy': DECK_CSP,
-        'Cache-Control': 'public, max-age=3600',
+        'Cache-Control': CACHE_CONTROL,
+        ETag: PUBLIC_OT_ETAG,
         'X-Content-Type-Options': 'nosniff',
         'Referrer-Policy': 'no-referrer',
       },

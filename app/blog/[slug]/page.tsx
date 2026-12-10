@@ -4,7 +4,7 @@ import {getPublishedPost} from '@/lib/blog/posts';
 import {SITE_URL} from '@/lib/blog/content';
 import {BlogShell} from '@/components/blog/BlogShell';
 import {BlogArticle} from '@/components/blog/BlogArticle';
-export const dynamic='force-dynamic';
+export const revalidate=300;
 type Props={params:Promise<{slug:string}>};
 export async function generateMetadata({params}:Props):Promise<Metadata>{
  const post=await getPublishedPost((await params).slug);if(!post)return {title:'글을 찾을 수 없습니다',robots:{index:false}};

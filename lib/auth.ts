@@ -1,9 +1,10 @@
+import { cache } from 'react';
 import NextAuth from 'next-auth';
 import Credentials from 'next-auth/providers/credentials';
 import { prisma } from '@/lib/prisma';
 import { authenticate } from './password-auth';
 
-export const { handlers, auth, signIn, signOut } = NextAuth({
+const { handlers, auth: rawAuth, signIn, signOut } = NextAuth({
   providers: [Credentials({
     credentials: { email: {type:'email'}, password: {type:'password'}, agreed: {} },
     authorize: authenticate,
@@ -42,6 +43,9 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
     },
   },
 });
+
+export { handlers, signIn, signOut };
+export const auth = cache(() => rawAuth());
 
 export async function requireUser() {
   const session = await auth();

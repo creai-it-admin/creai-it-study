@@ -8,25 +8,47 @@ export class ActivityError extends Error {constructor(message:string,public stat
 const admin=(u:StudyViewer)=>!!u.roles?.includes('admin');
 const answersOf=(s:{answers:{formFieldId:string;text:string}[];firstResult:string;revisedResult:string}|null)=>Object.fromEntries([...(s?.answers??[]).map(a=>[a.formFieldId,a.text]),[FIRST_RESULT,s?.firstResult??''],[REVISED_RESULT,s?.revisedResult??'']]);
 export async function readActivity(id:string,user:StudyViewer):Promise<ActivityData>{
- const session=await prisma.studySession.findFirst({where:{id,...sessionAccessWhere(user)},include:{attendances:{select:{userId:true,state:true}},study:{include:{members:{include:{user:{select:{id:true,name:true}}}}}},formDef:{include:{fields:{orderBy:{order:'asc'}}}}}});
+ const isAdmin=admin(user);
+ const session=await prisma.studySession.findFirst({
+  where:{id,...sessionAccessWhere(user)},
+  select:{
+   id:true,studyId:true,weekNo:true,status:true,activityStatus:true,sharingOpen:true,spotlight:true,
+   study:{select:{name:true}},
+   formDef:{select:{id:true,topicMd:true,agentMd:true,fields:{orderBy:{order:'asc'},select:{id:true,order:true,question:true,stage:true}}}},
+  },
+ });
  if(!session)throw new ActivityError('이 회차에 접근할 수 없습니다.',404);
- const subs=session.formDef?await prisma.submission.findMany({where:{formDefId:session.formDef.id,...(!admin(user)?{OR:[{userId:user.id},...(session.sharingOpen?[{firstSharedAt:{not:null}}]:[])]}:{})},include:{answers:true,user:{select:{id:true,name:true}},feedback:{include:{author:{select:{id:true,name:true}}},orderBy:{updatedAt:'asc'}}}}):[];
+ const spot=session.spotlight as Spotlight|null,agent=!!session.formDef?.agentMd.trim();
+ const [subs,spotEvents,turns,attendances,members]=await Promise.all([
+  session.formDef?prisma.submission.findMany({
+   where:{formDefId:session.formDef.id,...(!isAdmin?{OR:[{userId:user.id},...(session.sharingOpen?[{firstSharedAt:{not:null}}]:[])]}:{})},
+   select:{
+    id:true,userId:true,status:true,updatedAt:true,firstSharedAt:true,completedAt:true,firstSnapshot:true,firstResult:true,revisedResult:true,
+    answers:{select:{formFieldId:true,text:true}},
+    user:{select:{id:true,name:true}},
+    feedback:{select:{id:true,authorId:true,text:true,updatedAt:true,author:{select:{id:true,name:true}}},orderBy:{updatedAt:'asc'}},
+   },
+  }):Promise.resolve([]),
+  spot?prisma.practiceEvent.findMany({where:{sessionId:id,userId:spot.userId,seq:{gte:spot.from,lte:spot.to}},orderBy:{seq:'asc'},include:{user:{select:{name:true}}}}):Promise.resolve([]),
+  isAdmin&&agent?prisma.practiceEvent.groupBy({by:['userId'],where:{sessionId:id,kind:'request'},_count:{_all:true}}):Promise.resolve([]),
+  isAdmin?prisma.attendance.findMany({where:{sessionId:id},select:{userId:true,state:true}}):Promise.resolve([]),
+  isAdmin?prisma.studyMembership.findMany({where:{studyId:session.studyId},select:{userId:true,user:{select:{id:true,name:true}}}}):Promise.resolve([]),
+ ]);
  const mine=subs.find(s=>s.userId===user.id)??null;
  const feedback=(s:typeof subs[number],all=false)=>s.feedback.filter(f=>all||f.authorId===user.id).map(f=>({id:f.id,authorId:f.authorId,name:f.author.name??'참가자',text:f.text,updatedAt:f.updatedAt.toISOString()}));
- const spot=session.spotlight as Spotlight|null,agent=!!session.formDef?.agentMd.trim();
- const [spotEvents,turns]=await Promise.all([
-  spot?prisma.practiceEvent.findMany({where:{sessionId:id,userId:spot.userId,seq:{gte:spot.from,lte:spot.to}},orderBy:{seq:'asc'},include:{user:{select:{name:true}}}}):[],
-  admin(user)&&agent?prisma.practiceEvent.groupBy({by:['userId'],where:{sessionId:id,kind:'request'},_count:{_all:true}}):[],
- ]);
- const roster=new Map(session.study.members.map(m=>[m.userId,m.user]));
- if(admin(user))for(const s of subs)roster.set(s.userId,s.user);
+ const afterFieldIds=new Set(session.formDef?.fields.filter(f=>f.stage==='after').map(f=>f.id)??[]);
+ const roster=new Map(members.map(m=>[m.userId,m.user]));
+ const subByUser=new Map(subs.map(s=>[s.userId,s]));
+ const attByUser=new Map(attendances.map(a=>[a.userId,a.state]));
+ const turnsByUser=new Map(turns.map(t=>[t.userId,t._count._all]));
+ if(isAdmin)for(const s of subs)roster.set(s.userId,s.user);
  return {
-  session:{id:session.id,studyName:session.study.name,weekNo:session.weekNo,status:session.status,activityStatus:session.activityStatus,sharingOpen:session.sharingOpen},viewer:{id:user.id,admin:admin(user)},
+  session:{id:session.id,studyName:session.study.name,weekNo:session.weekNo,status:session.status,activityStatus:session.activityStatus,sharingOpen:session.sharingOpen},viewer:{id:user.id,admin:isAdmin},
   form:session.formDef?{topicMd:session.formDef.topicMd,fields:session.formDef.fields,agent}:null,
   spotlight:spotEvents.length?{name:spotEvents[0].user.name??'참가자',events:spotEvents.map(eventView)}:null,
   mine:{id:mine?.id??null,version:mine?.updatedAt.toISOString()??'new',answers:answersOf(mine),firstSnapshot:(mine?.firstSnapshot??null) as ActivitySnapshot|null,firstSharedAt:mine?.firstSharedAt?.toISOString()??null,completedAt:mine?.completedAt?.toISOString()??null,feedback:mine?feedback(mine,true):[]},
-  peers:session.sharingOpen?subs.filter(s=>s.userId!==user.id&&s.firstSnapshot&&s.firstSharedAt).map(s=>({id:s.id,userId:s.userId,name:s.user.name??'참가자',snapshot:s.firstSnapshot as ActivitySnapshot,completedAt:s.completedAt?.toISOString()??null,revisedResult:s.completedAt?s.revisedResult:'',reflection:s.completedAt?Object.fromEntries(s.answers.filter(a=>session.formDef?.fields.some(f=>f.id===a.formFieldId&&f.stage==='after')).map(a=>[a.formFieldId,a.text])):{},feedback:feedback(s,admin(user))})):[],
-  people:admin(user)?[...roster.values()].map(u=>{const s=subs.find(s=>s.userId===u.id);return{id:u.id,name:u.name??'참가자',progress:activityProgress(s),attendance:session.attendances.find(a=>a.userId===u.id)?.state??'미접속',filled:s?.answers.filter(a=>a.text.trim()).length??0,total:session.formDef?.fields.length??0,answers:answersOf(s??null),firstSnapshot:(s?.firstSnapshot??null) as ActivitySnapshot|null,feedback:s?feedback(s,true):[],turns:turns.find(t=>t.userId===u.id)?._count._all??0}}):[],
+  peers:session.sharingOpen?subs.filter(s=>s.userId!==user.id&&s.firstSnapshot&&s.firstSharedAt).map(s=>({id:s.id,userId:s.userId,name:s.user.name??'참가자',snapshot:s.firstSnapshot as ActivitySnapshot,completedAt:s.completedAt?.toISOString()??null,revisedResult:s.completedAt?s.revisedResult:'',reflection:s.completedAt?Object.fromEntries(s.answers.filter(a=>afterFieldIds.has(a.formFieldId)).map(a=>[a.formFieldId,a.text])):{},feedback:feedback(s,isAdmin)})):[],
+  people:isAdmin?[...roster.values()].map(u=>{const s=subByUser.get(u.id);return{id:u.id,name:u.name??'참가자',progress:activityProgress(s),attendance:attByUser.get(u.id)??'미접속',filled:s?.answers.filter(a=>a.text.trim()).length??0,total:session.formDef?.fields.length??0,answers:answersOf(s??null),firstSnapshot:(s?.firstSnapshot??null) as ActivitySnapshot|null,feedback:s?feedback(s,true):[],turns:turnsByUser.get(u.id)??0}}):[],
  };
 }
 export async function mutateActivity(id:string,user:StudyViewer,body:unknown){
@@ -34,7 +56,14 @@ export async function mutateActivity(id:string,user:StudyViewer,body:unknown){
  const b=body as Record<string,unknown>;
  return prisma.$transaction(async tx=>{
   await tx.$queryRaw`SELECT 1 FROM pg_advisory_xact_lock(hashtextextended(${id}, 0))`;
-  const session=await tx.studySession.findFirst({where:{id,...sessionAccessWhere(user)},include:{formDef:{include:{fields:{orderBy:{order:'asc'}}}}}});
+  const session=await tx.studySession.findFirst({
+   where:{id,...sessionAccessWhere(user)},
+   select:{
+    id:true,activityStatus:true,sharingOpen:true,
+    attendances:{where:{userId:user.id},take:1,select:{id:true}},
+    formDef:{select:{id:true,agentMd:true,fields:{orderBy:{order:'asc'},select:{id:true,stage:true}}}},
+   },
+  });
   if(!session)throw new ActivityError('이 회차에 접근할 수 없습니다.',404);
   if(['open','close','reopen','sharing','spotlight'].includes(String(b.action))){
    if(!admin(user))throw new ActivityError('운영진만 활동을 관리할 수 있습니다.',403);
@@ -86,7 +115,9 @@ export async function mutateActivity(id:string,user:StudyViewer,body:unknown){
    if(form.fields.some(f=>f.stage==='after'&&!values[f.id].trim())||!values[REVISED_RESULT].trim())throw new ActivityError('토론 메모 또는 다시 받은 결과와 피드백 후 답변을 작성해 주세요.');
   }
   if(!sub)sub=await tx.submission.create({data:{formDefId:form.id,userId:user.id},include:{answers:true}});
-  for(const f of form.fields)await tx.answer.upsert({where:{submissionId_formFieldId:{submissionId:sub.id,formFieldId:f.id}},create:{submissionId:sub.id,formFieldId:f.id,text:values[f.id]},update:{text:values[f.id]}});
+  const existingAnswers=new Map(sub.answers.map(a=>[a.formFieldId,a.text]));
+  const changedFields=form.fields.filter(f=>existingAnswers.get(f.id)!==values[f.id]);
+  if(changedFields.length)await Promise.all(changedFields.map(f=>tx.answer.upsert({where:{submissionId_formFieldId:{submissionId:sub.id,formFieldId:f.id}},create:{submissionId:sub.id,formFieldId:f.id,text:values[f.id]},update:{text:values[f.id]}})));
   const stamp=new Date(Math.max(Date.now(),sub.updatedAt.getTime()+1));
   const first=b.action==='share'&&!sub.firstSharedAt;
   const row=await tx.submission.update({where:{id:sub.id},data:{firstResult:values[FIRST_RESULT],revisedResult:values[REVISED_RESULT],updatedAt:stamp,
@@ -95,7 +126,7 @@ export async function mutateActivity(id:string,user:StudyViewer,body:unknown){
    ...(b.action==='save'&&sub.completedAt&&!same?{completedAt:null,status:'draft'}:{})}});
   // Shared and submitted results are milestones in the practice record, ordered with the AI conversation.
   if(form.agentMd.trim()&&(first||b.action==='complete'))await appendEvent(tx,id,user.id,'result',b.action==='complete'?values[REVISED_RESULT]:values[FIRST_RESULT],{target:b.action==='complete'?'revised':'first'});
-  await tx.attendance.upsert({where:{sessionId_userId:{sessionId:id,userId:user.id}},create:{sessionId:id,userId:user.id,firstSeenAt:new Date()},update:{}});
+  if(!session.attendances.length)await tx.attendance.upsert({where:{sessionId_userId:{sessionId:id,userId:user.id}},create:{sessionId:id,userId:user.id,firstSeenAt:new Date()},update:{}});
   return {ok:true,version:row.updatedAt.toISOString(),submitted:b.action!=='save',firstSharedAt:row.firstSharedAt,completedAt:row.completedAt};
  },{maxWait:10000,timeout:20000});
 }

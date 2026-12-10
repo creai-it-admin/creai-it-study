@@ -26,7 +26,7 @@ test('OT upload is admin-only and cannot attach another study or session file',a
 });
 test('OT reader requires membership, keeps HTML sandboxed and refuses missing material',async()=>{
  let user:any=null,found=true,downloads=0;
- const api=load('app/api/studies/[id]/ot/route.ts',{'@/lib/auth':{requireUser:async()=>user},'@/lib/study-access':{studyAccessWhere},'@/lib/storage':{validOtPath,DECK_CSP,downloadMedia:async()=>{downloads++;return new Blob(['<html>Orientation</html>']);}},'@/lib/prisma':{prisma:{study:{findFirst:async({where}:any)=>{assert.equal(where.id,'zero');assert.equal(where.members.some.userId,'member');return found?{otPath:path}:null;}}}}});
+ const api=load('app/api/studies/[id]/ot/route.ts',{'@/lib/auth':{requireUser:async()=>user},'@/lib/study-access':{studyAccessWhere},'@/lib/storage':{validOtPath,DECK_CSP,streamMedia:async()=>{downloads++;return new Blob(['<html>Orientation</html>']).stream();}},'@/lib/prisma':{prisma:{study:{findFirst:async({where}:any)=>{assert.equal(where.id,'zero');assert.equal(where.members.some.userId,'member');return found?{otPath:path}:null;}}}}});
  const get=()=>api.GET(new Request('http://localhost/api'),ctx);
  assert.equal((await get()).status,401);user={id:'member',roles:['participant']};found=false;
  assert.equal((await get()).status,404);assert.equal(downloads,0);found=true;
