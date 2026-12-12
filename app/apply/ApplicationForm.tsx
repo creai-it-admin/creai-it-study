@@ -35,7 +35,8 @@ export default function ApplicationForm() {
     setStep(next);
     requestAnimationFrame(() => {
       panel.current?.focus({ preventScroll: true });
-      panel.current?.scrollIntoView({ block: window.matchMedia('(max-width: 820px)').matches ? 'start' : 'nearest' });
+      if (window.matchMedia('(max-width: 820px)').matches) panel.current?.scrollIntoView({ block: 'start' });
+      else window.scrollTo(0, 0);
     });
   }
 
@@ -125,7 +126,7 @@ export default function ApplicationForm() {
           </ol>
           <fieldset hidden={step !== 0}>
             <legend>기본 정보</legend>
-            <p>일정 안내를 받을 연락처를 입력해 주세요. 모든 항목은 필수입니다.</p>
+            <p>모든 항목을 입력해 주세요.</p>
             {fields.map(f => <label key={f.name} htmlFor={f.name}>
               {f.label}
               <input {...f} id={f.name} className={styles.input} required
@@ -188,7 +189,7 @@ export default function ApplicationForm() {
               <Arrow />
             </button>
           </div>
-          <p className={styles.note}>신청 단계에서는 결제하지 않습니다.</p>
+          <p role="status" className={styles.note}>{busy ? '신청서를 보내고 있습니다.' : '일정과 장소를 확인한 뒤 참여를 확정합니다.'}</p>
         </form>
       )}
     </div>
