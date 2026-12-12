@@ -5,6 +5,10 @@
   font-display: swap;
 }
 
+:global(:root:has(meta[name="page-type"][content="software"])) {
+  --font-kr: "Yeoul Sans", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+}
+
 .page, .header {
   --blue: #0057ef;
   --ink: #091328;
@@ -108,13 +112,13 @@
 .input {
   display: block; width: 100%; min-width: 0; height: 52px; font-size: 16px; font-weight: 430; color: var(--ink);
   background: #fbfcfe; border: 1px solid #cbd5e2; border-radius: 10px;
-  padding: 0 15px; margin-top: 8px; transition: border-color .15s, box-shadow .15s;
+  padding: 0 15px; margin-top: 8px; transition: border-color .15s;
 }
 .input[type=date] { appearance: none; color-scheme: light; }
 .input::-webkit-date-and-time-value { text-align: left; }
 .input::placeholder { color: #66758b; }
 .input:hover { border-color: #899bb6; }
-.panel input.input:focus { outline: none; border-color: var(--blue); background: white; box-shadow: 0 0 0 3px #0057ef17; }
+.panel input.input:focus { outline: none; transition: none; border-color: var(--blue); background: white; box-shadow: 0 0 0 3px #0057ef17; }
 .panel input[aria-invalid=true] { border-color: #b42435; }
 .panel .day { margin-top: 26px; }
 .slots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
