@@ -1,62 +1,31 @@
 'use client';
-import {useEffect, useRef, useState} from 'react';
 
-/**
- * Foundation film. Plays muted only while on screen (nothing downloads until then); turning the sound on
- * restarts it from the top so the narration makes sense. Reduced-motion users see the poster until they press play.
- */
+import { useRef } from 'react';
+
 export function IntroFilm() {
-  const video = useRef<HTMLVideoElement>(null);
-  const [sound, setSound] = useState(false);
+  const dialog = useRef<HTMLDialogElement>(null);
+  const film = useRef<HTMLVideoElement>(null);
 
-  useEffect(() => {
-    const v = video.current;
-    if (!v) return;
-    v.muted = true;
-    const sync = () => setSound(!v.muted);
-    v.addEventListener('volumechange', sync);
-    let observer: IntersectionObserver | undefined;
-    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      observer = new IntersectionObserver(([entry]) => {
-        if (entry.isIntersecting) void v.play().catch(() => {});
-        else v.pause();
-      }, {threshold: 0.4});
-      observer.observe(v);
-    }
-    return () => {
-      observer?.disconnect();
-      v.removeEventListener('volumechange', sync);
-    };
-  }, []);
-
-  function toggleSound() {
-    const v = video.current;
-    if (!v) return;
-    if (v.muted) {
-      v.muted = false;
-      v.loop = false;
-      v.currentTime = 0;
-      void v.play().catch(() => {});
-    } else {
-      v.muted = true;
-      v.loop = true;
-    }
+  function play() {
+    dialog.current?.showModal();
+    void film.current?.play().catch(() => { /* Native controls remain available. */ });
   }
 
   return (
     <>
-      <div className="film-frame">
-        <video ref={video} src="/landing/foundation-intro.mp4" poster="/landing/foundation-intro-poster.jpg" muted loop playsInline preload="none" controls
-          aria-label="CREAI+IT Foundation 교육 소개 영상">
-          <track kind="captions" src="/landing/foundation-intro.ko.vtt" srcLang="ko" label="한국어 자막" />
+      <button type="button" className="watch" aria-haspopup="dialog" onClick={play}>
+        <svg viewBox="0 0 20 20" width="18" height="18" fill="currentColor" aria-hidden="true">
+          <path d="M5 3.8c0-1 1-1.5 1.9-1l10 6.2a1.2 1.2 0 0 1 0 2l-10 6.2c-.9.5-1.9 0-1.9-1z" />
+        </svg>
+        소개 영상 보기
+      </button>
+      <dialog ref={dialog} id="film" aria-label="여울 교육 소개 영상" onClose={() => film.current?.pause()}
+        onClick={event => { if (event.target === dialog.current) dialog.current.close(); }}>
+        <button type="button" aria-label="영상 닫기" onClick={() => dialog.current?.close()}>×</button>
+        <video ref={film} src="/landing/foundation-intro.mp4" controls playsInline preload="none" aria-label="4주 교육 소개">
+          <track kind="captions" src="/landing/foundation-intro.ko.vtt" srcLang="ko" label="한국어 자막" default />
         </video>
-      </div>
-      <div className="film-meta">
-        <button type="button" className="film-sound" aria-pressed={sound} onClick={toggleSound}>
-          {sound ? '소리 끄기' : '소리 켜고 처음부터 보기'}
-        </button>
-        <span>50초 · 한국어 내레이션 · 자막 제공</span>
-      </div>
+      </dialog>
     </>
   );
 }
