@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { shareTitle, shareDescription, shareImage } from '@/lib/yeoul-share';
 import { getLatestPost } from '@/lib/blog/posts';
+import { StudentWork } from '@/components/landing/StudentWork';
 import { StudyGuide } from '@/components/landing/StudyGuide';
 import { IntroFilm } from '@/components/landing/IntroFilm';
 import { Arrow, Curriculum, Header, Projects } from '@/components/landing/Study';
@@ -9,14 +11,12 @@ import './landing.css';
 export const revalidate = 3600;
 export const viewport = { themeColor: '#ffffff' };
 
-const title = '여울 — 전공을 넘어서는 AI 스터디 | CREAI+IT';
-const description = '대학생이 함께하는 4주간의 AI 스터디. AI의 작동 원리와 산업의 변화를 읽고, 큰 일을 맡겨 검증하는 법을 배웁니다. 두 가지 개인 프로젝트로 내 전공 밖의 일까지 도전합니다.';
-const images = [{ url: '/landing/yeoul-wave.webp', width: 1683, height: 935, alt: '푸른 물결을 마주한 여울의 학생' }];
 export const metadata: Metadata = {
-  title, description,
   alternates: { canonical: '/' },
-  openGraph: { type: 'website', siteName: 'CREAI+IT EDU', locale: 'ko_KR', url: '/', title, description, images },
-  twitter: { card: 'summary_large_image', title, description, images },
+  openGraph: {
+    type: 'website', siteName: 'CREAI+IT EDU', locale: 'ko_KR', url: '/',
+    title: shareTitle, description: shareDescription, images: [shareImage],
+  },
   other: { 'page-type': 'software', 'site-kind': 'software' },
 };
 
@@ -27,21 +27,21 @@ export default async function Landing() {
       <link rel="stylesheet" href="/landing/assets/motion/motion.css" />
       <Header />
       <main id="main" className="yeoul">
-        <section id="vision" className="hero hero--photo" data-enter="" data-calm="left" data-box="none" aria-labelledby="hero-title">
-          <img className="hero__bg" src="/landing/yeoul-wave.webp" width="1683" height="935" fetchPriority="high" alt="" />
+        <section id="vision" className="hero hero--split" data-enter="" aria-labelledby="hero-title">
           <div className="wrap">
             <div className="hero-text">
               <div className="hero__text">
                 <div className="program"><i aria-hidden="true" />Yeoul　/　AI Learning Community</div>
-                <h1 id="hero-title" data-enter-whole="" data-moment="liquid-type" data-moment-opts='{"strength":0.45}'>
+                <h1 id="hero-title" data-enter-whole="">
                   전공을 넘어서는 <br />AI 스터디, 여울<span>.</span>
                 </h1>
-                <p className="hero__lead">대학생이 AI와 일하는 방식을 다시 설계하는 4주.<br />잘하던 일은 더 깊게, 못 하던 일까지 내 일로.</p>
+                <p className="hero__lead">4주 동안 늘 하던 일 하나를 AI에 맡기고,<br />혼자서는 엄두가 안 났던 일 하나에 도전합니다.</p>
                 <div className="btn-row">
                   <Link className="btn btn--primary" href="/apply">참가 신청하기 <Arrow /></Link>
                   <IntroFilm />
                 </div>
               </div>
+              <StudentWork />
             </div>
             <a className="downlink" href="#curriculum">커리큘럼 보기<Arrow /></a>
           </div>

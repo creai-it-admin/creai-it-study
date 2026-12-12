@@ -1,13 +1,15 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { weeks } from '@/components/landing/curriculum';
+import { StudentWork } from '@/components/landing/StudentWork';
+import { shareImage } from '@/lib/yeoul-share';
 import { ProjectExamples } from '@/components/landing/ProjectExamples';
 import ApplicationForm from './ApplicationForm';
 import ApplyGuide from './ApplyIntroFilm';
 import styles from './apply.module.css';
 const title = '여울 AI 스터디 참가 신청 | CREAI+IT';
-const description = '4주 동안 AI와 일하는 방식을 설계합니다. 주말에 참여할 수 있는 시간을 알려 주시면 운영진이 일정과 장소를 안내합니다.';
-const images = [{ url: '/landing/yeoul-wave.webp', width: 1683, height: 935, alt: '푸른 물결 앞에 선 여울의 학생' }];
+const description = 'AI로 내 전공과 진로에 필요한 일을 직접 해보는 4주. 참여 가능한 주말을 알려 주세요.';
+const images = [shareImage];
 export const metadata: Metadata = {
   title, description, alternates: { canonical: '/apply' },
   openGraph: { type: 'website', siteName: 'CREAI+IT EDU', locale: 'ko_KR', url: '/apply', title, description, images },
@@ -38,7 +40,7 @@ export default function ApplyPage() {
               <div className={styles.intro}>
                 <div className="hero__text">
                   <div className={styles.eyebrow}><i aria-hidden="true" />Yeoul　/　AI Learning Community</div>
-                  <h1 id="apply-title" data-enter-whole="">여울 AI 스터디<br />참가 신청<span>.</span></h1>
+                  <h1 id="apply-title" data-enter-whole="">여울 AI 스터디 <br />참가 신청<span>.</span></h1>
                   <p className={`hero__lead ${styles.lead}`}>가능한 주말을 알려 주세요.<br />일정과 장소를 확인한 뒤 참여를 결정합니다.</p>
                   <dl className={styles.facts}>
                     <div><dt>수업</dt><dd>4주 · 주 1회 2시간</dd></div>
@@ -46,6 +48,7 @@ export default function ApplyPage() {
                     <div><dt>참가비</dt><dd>10만 원</dd></div>
                   </dl>
                   <ApplyGuide>
+                    <div className={styles.mobileWork}><StudentWork compact /></div>
                     <a className={styles.otLink} href="/apply/ot" target="_blank" rel="noopener noreferrer"><span><strong>OT 자료 보기 <span aria-hidden="true">↗</span></strong><small>교육 방향 · 4주 커리큘럼 · 개인 프로젝트</small></span><span className={styles.otMeta}>8장 · 새 탭</span></a>
                     <section className={styles.education} aria-labelledby="education-summary">
                       <h2 id="education-summary">4주 커리큘럼과 개인 프로젝트</h2>
@@ -68,9 +71,7 @@ export default function ApplyPage() {
                     </section>
                   </ApplyGuide>
                 </div>
-                <div className={styles.art} data-moment="cursor-spotlight" data-moment-opts='{"radius":240,"rest":[0.24,0.67]}'>
-                  <img src="/landing/yeoul-wave.webp" alt="" width="1683" height="935" fetchPriority="high" />
-                </div>
+                <div className={styles.desktopWork}><StudentWork compact /></div>
               </div>
               <ApplicationForm />
             </div>

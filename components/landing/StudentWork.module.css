@@ -1,0 +1,72 @@
+.work { min-width: 0; color: #091328; }
+.heading, .work a { display: flex; align-items: center; justify-content: space-between; gap: 18px; }
+.work .heading h2 { font-size: clamp(20px, 1.6vw, 28px); font-weight: 710; letter-spacing: -.05em; line-height: 1.35; }
+.heading { padding-bottom: 20px; border-bottom: 2px solid currentColor; }
+.heading span, .field { font-size: 14px; font-weight: 530; letter-spacing: -.02em; color: #526177; }
+.work ul { padding: 0; margin: 0; list-style: none; }
+.work li { border-bottom: 1px solid #d7dee9; }
+.work a {
+  min-height: 48px; padding-block: clamp(14px, 2.2svh, 26px);
+  text-decoration: none; transition: color .18s;
+}
+.entry { display: grid; gap: 4px; margin-right: auto; }
+.entry strong { font-size: clamp(18px, 1.46vw, 26px); font-weight: 660; line-height: 1.36; letter-spacing: -.045em; }
+.work svg { flex: none; transition: transform .18s; }
+.work a:hover, .work a:focus-visible { color: #0057ef; }
+.work a:hover svg { transform: translate(2px,-2px); }
+.cover {
+  display: grid; place-items: center; width: clamp(68px, 6vw, 106px); aspect-ratio: 1;
+  flex: none; border-radius: 10px; isolation: isolate; overflow: hidden; container-type: inline-size;
+}
+.cover i { position: relative; display: block; transition: scale .25s; }
+.work a:hover i { scale: 1.075; }
+.draft { background: #e1edff; }
+.draft i { width: 51%; height: 61%; background: #fff; box-shadow: -6cqw 6cqw #1755e4; transform: translate(3cqw,-3cqw); }
+.draft i::before { content: ''; position: absolute; inset: 18% 14% 41%; background: repeating-linear-gradient(#1c56ce 0 3cqw,transparent 3cqw 9cqw); }
+.draft i::after { content: ''; position: absolute; inset: 62% 36% 24% 14%; background: #86b7ff; }
+.print { background: #ffdec6; }
+.print i { width: 44%; height: 57%; background: #ff581a; box-shadow: -6cqw 5cqw #ffac76, -12cqw 10cqw #fff; transform: translate(6cqw,-5cqw); }
+.print i::before { content: ''; position: absolute; inset: 12% 16% auto; aspect-ratio: 1; border-radius: 50%; background: #fff3d6; }
+.print i::after { content: ''; position: absolute; inset: 77% 16% 16%; background: #661800; }
+.research { background: #caf1df; }
+.research i { width: 10%; height: 26%; background: #027354; box-shadow: 15cqw -11cqw #009b70, 30cqw 1cqw #027354, 45cqw -21cqw #009b70; transform: translate(-22cqw,10cqw); }
+.research i::before { content: ''; position: absolute; width: 1.8cqw; inset: -37% 41%; background: #027354; box-shadow: 15cqw -11cqw #009b70, 30cqw 1cqw #027354, 45cqw -21cqw #009b70; }
+.opportunities { background: #ffe997; }
+.opportunities i { width: 66%; aspect-ratio: 1; border-radius: 50%; background: #fff9df; border: 2cqw solid #524207; }
+.opportunities i::before,.opportunities i::after { content: ''; position: absolute; inset: 4% 35% 4%; clip-path: polygon(50% 0,100% 50%,50% 100%,0 50%); background: linear-gradient(#d54a00 50%,#202e3a 50%); transform: rotate(36deg); }
+.opportunities i::after { inset: 44%; border-radius: 50%; background: #fff9df; clip-path: none; }
+.compact { margin: 36px 40px 48px 0; }
+.compact .heading { padding-bottom: 12px; border-bottom-width: 1px; }
+.compact .heading h2 { font-size: 18px; }
+.compact a { padding-block: 13px; gap: 10px; }
+.compact .entry { grid-template-columns: 136px 1fr; align-items: center; }
+.compact strong { font-size: 16px; font-weight: 580; }
+.compact svg { width: 16px; }
+@media (max-width: 1100px) {
+  .compact { margin-right: 0; }
+  .compact .entry { grid-template-columns: 1fr; }
+}
+@media (max-width: 920px) {
+  .work a { padding-block: 12px; gap: 14px; }
+  .cover { width: 62px; }
+  .compact { margin: 26px 0; }
+}
+@media (max-width: 640px) {
+  .work .heading h2 { font-size: 18px; }
+  .heading { gap: 6px; padding-bottom: 12px; }
+  .work a { padding-block: 10px; gap: 10px; }
+  .field, .heading span { font-size: 13px; }
+  .entry { gap: 2px; }
+  .entry strong { font-size: 16px; }
+  .cover { width: 49px; border-radius: 7px; }
+  .work svg { width: 16px; }
+}
+@media (max-width: 359px) {
+  .cover { display: none; }
+  .work a { padding-block: 8px; }
+  .entry strong { font-size: 15px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .work a:hover svg { transform: none; }
+  .work a:hover i { scale: 1; }
+}

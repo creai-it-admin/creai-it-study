@@ -76,11 +76,10 @@ body:has(> main.yeoul) .member:hover { background: #24375a; }
 body:has(> main.yeoul) .member svg { width: 17px; }
 body:has(> main.yeoul) .menu-toggle { display: none; }
 
-/* The left bank stays clear of the crest, even on a short laptop. */
-body:has(> main.yeoul) .hero { height: 100svh; min-height: 620px; position: relative; isolation: isolate; overflow: hidden; }
-body:has(> main.yeoul) .hero__bg { position: absolute; inset: var(--nav) 0 0; width: 100%; height: calc(100% - var(--nav)); z-index: 0; object-fit: fill; }
-body:has(> main.yeoul) .hero .wrap { position: relative; z-index: 1; height: 100%; display: flex; align-items: center; padding: var(--nav) 0 7svh; }
-body:has(> main.yeoul) .hero-text { width: 100%; }
+/* Lead with the work students published. */
+body:has(> main.yeoul) .hero { min-height: 100svh; display: flex; border-bottom: 1px solid var(--line); }
+body:has(> main.yeoul) .hero .wrap { position: relative; display: flex; align-items: center; padding: calc(var(--nav) + 48px) 0 106px; }
+body:has(> main.yeoul) .hero-text { width: 100%; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; gap: 6%; }
 body:has(> main.yeoul) .hero__text { width: fit-content; max-width: 100%; }
 body:has(> main.yeoul) .program {
   display: flex; gap: 12px; align-items: center; color: #174fb9;
@@ -90,11 +89,11 @@ body:has(> main.yeoul) .program i {
   width: 24px; height: 15px; transform: skewX(-26deg); margin-left: 4px;
   background: repeating-linear-gradient(to right, var(--accent) 0 5px, transparent 5px 9px);
 }
-body:has(> main.yeoul) h1 { font-size: min(6.08vw, 10.7svh, 106px); font-weight: 765; line-height: 1.11; letter-spacing: -.055em; word-spacing: .025em; color: #080f1d; }
+body:has(> main.yeoul) h1 { font-size: min(6.08vw, 10.7svh, 104px); font-weight: 765; line-height: 1.11; letter-spacing: -.055em; word-spacing: .025em; color: #080f1d; }
 body:has(> main.yeoul) h1 span { color: var(--accent); }
 body:has(> main.yeoul) .hero__lead { font-size: clamp(17px, 1.44vw, 24px); font-weight: 470; line-height: 1.58; color: #3b465b; margin-top: clamp(20px, 3.3svh, 35px); }
 body:has(> main.yeoul) .btn-row { display: flex; align-items: center; gap: 12px; margin-top: clamp(28px, 5svh, 52px); }
-body:has(> main.yeoul) .downlink { position: absolute; left: 0; bottom: 13%; font-size: 14px; color: var(--muted); font-weight: 530; }
+body:has(> main.yeoul) .downlink { position: absolute; left: 0; bottom: 5%; font-size: 14px; color: var(--muted); font-weight: 530; }
 body:has(> main.yeoul) .downlink svg { rotate: 135deg; width: 17px; transition: translate .18s; }
 body:has(> main.yeoul) .downlink:hover svg { translate: 0 3px; }
 body:has(> main.yeoul) dialog { position: fixed; inset: 0; margin: auto; width: min(1024px, 90vw, 148svh); padding: 0; border: 0; overflow: visible; background: #091328; }
@@ -218,8 +217,8 @@ body:has(> main.yeoul) .end-links svg { rotate: -45deg; width: 16px; }
   body:has(> main.yeoul) .menu-toggle span { width: 23px; height: 2px; background: currentColor; transition: transform .2s; }
   body:has(> main.yeoul) .menu-toggle[aria-expanded=true] span:first-child { transform: translateY(4px) rotate(45deg); }
   body:has(> main.yeoul) .menu-toggle[aria-expanded=true] span:last-child { transform: translateY(-4px) rotate(-45deg); }
-  body:has(> main.yeoul) .hero .wrap { align-items: start; padding-top: max(calc(var(--nav) + 32px), 13svh); }
-  body:has(> main.yeoul) .hero__bg { top: auto; height: 62%; width: 131%; max-width: none; left: auto; right: 0; object-fit: fill; mask-image: linear-gradient(transparent, black 13%); }
+  body:has(> main.yeoul) .hero .wrap { padding-block: calc(var(--nav) + 44px) 48px; }
+  body:has(> main.yeoul) .hero-text { grid-template-columns: minmax(0, 1fr); gap: 52px; }
   body:has(> main.yeoul) h1 { font-size: min(8.8vw, 7.1svh); }
   body:has(> main.yeoul) .downlink { display: none; }
   body:has(> main.yeoul) .project-body, body:has(> main.yeoul) .course-body, body:has(> main.yeoul) .exchange > .wrap, body:has(> main.yeoul) .join-info { display: flex; flex-direction: column; align-items: stretch; justify-content: center; gap: 32px; }
@@ -247,13 +246,12 @@ body:has(> main.yeoul) .end-links svg { rotate: -45deg; width: 16px; }
   body:has(> main.yeoul) .member { background: transparent; color: var(--ink); padding: 0; gap: 5px; }
   body:has(> main.yeoul) .member:hover { background: white; color: var(--accent); }
   body:has(> main.yeoul) .menu-toggle { margin-left: 12px; }
-  body:has(> main.yeoul) .hero { min-height: 650px; }
-  body:has(> main.yeoul) .hero .wrap { padding-top: max(92px, 13svh); }
+  body:has(> main.yeoul) .hero .wrap { padding-block: calc(var(--nav) + 34px) 28px; }
+  body:has(> main.yeoul) .hero-text { gap: 42px; }
   body:has(> main.yeoul) .program { font-size: 14px; gap: 10px; margin-bottom: 22px; }
   body:has(> main.yeoul) .program i { height: 13px; width: 21px; background-size: 8px; }
   body:has(> main.yeoul) h1 { font-size: min(12.25vw, 7.2svh); }
   body:has(> main.yeoul) .hero__lead { font-size: clamp(14px, 4.1vw, 18px); margin-top: 18px; }
-  body:has(> main.yeoul) .hero__bg { width: 169%; height: min(49%, calc(100% - 354px)); right: -4%; object-fit: cover; object-position: 75% 50%; }
   body:has(> main.yeoul) .hero__text { width: 100%; }
   body:has(> main.yeoul) .btn-row { margin-top: 27px; gap: 8px; }
   body:has(> main.yeoul) .btn { font-size: clamp(14px, 3.9vw, 17px); min-height: 50px; padding-inline: 4.6vw; gap: 7px; }
@@ -294,12 +292,12 @@ body:has(> main.yeoul) .end-links svg { rotate: -45deg; width: 16px; }
   body:has(> main.yeoul) .end-links span { flex: 0 0 100%; margin-top: 12px; }
 }
 @media (max-width: 360px) and (max-height: 720px) {
+  body:has(> main.yeoul) .hero .wrap { padding-block: calc(var(--nav) + 24px) 18px; }
+  body:has(> main.yeoul) .hero-text { gap: 28px; }
+  body:has(> main.yeoul) .program { margin-bottom: 14px; }
+  body:has(> main.yeoul) .btn-row { margin-top: 18px; }
   body:has(> main.yeoul) .course { min-height: 200svh; }
   body:has(> main.yeoul) .course-body { justify-content: space-evenly; }
-}
-@media (min-width: 641px) and (max-width: 920px) and (max-height: 840px) {
-  body:has(> main.yeoul) .hero__bg { height: 85%; width: 100%; mask-image: linear-gradient(90deg, transparent 35%, black 70%); }
-  body:has(> main.yeoul) .hero .wrap { align-items: center; padding-top: var(--nav); }
 }
 @media (prefers-reduced-motion: reduce) {
   body:has(> main.yeoul) *, body:has(> main.yeoul) *::before, body:has(> main.yeoul) *::after { animation: none !important; transition: none !important; }
