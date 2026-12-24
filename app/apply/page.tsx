@@ -8,7 +8,7 @@ import ApplicationForm from './ApplicationForm';
 import ApplyGuide from './ApplyIntroFilm';
 import styles from './apply.module.css';
 const title = '여울 AI 스터디 참가 신청 | CREAI+IT';
-const description = 'AI로 내 전공과 진로에 필요한 일을 직접 해보는 4주. 참여 가능한 주말을 알려 주세요.';
+const description = 'AI로 내 전공과 진로에 필요한 일을 직접 해보는 4주. 3기는 1월 9일 개강, 매주 토요일 오후 3시–6시에 만납니다.';
 const images = [shareImage];
 export const metadata: Metadata = {
   title, description, alternates: { canonical: '/apply' },
@@ -41,28 +41,28 @@ export default function ApplyPage() {
                 <div className="hero__text">
                   <div className={styles.eyebrow}><i aria-hidden="true" />Yeoul　/　AI Learning Community</div>
                   <h1 id="apply-title" data-enter-whole="">여울 AI 스터디 <br />참가 신청<span>.</span></h1>
-                  <p className={`hero__lead ${styles.lead}`}>가능한 주말을 알려 주세요.<br />일정과 장소를 확인한 뒤 참여를 결정합니다.</p>
+                  <p className={`hero__lead ${styles.lead}`}>3기는 1월 9일부터 매주 토요일 오후 3시–6시에 만납니다.<br />신청을 남기면 운영진이 세부 공간과 결제 방법을 안내합니다.</p>
                   <dl className={styles.facts}>
-                    <div><dt>수업</dt><dd>4주 · 주 1회 2시간</dd></div>
-                    <div><dt>정원</dt><dd>한 반 최대 8명</dd></div>
-                    <div><dt>참가비</dt><dd>10만 원</dd></div>
+                    <div><dt>수업</dt><dd>4주 · 주 1회 3시간</dd></div>
+                    <div><dt>정원</dt><dd>12명</dd></div>
+                    <div><dt>참가비</dt><dd>15만 원</dd></div>
                   </dl>
                   <ApplyGuide>
                     <div className={styles.mobileWork}><StudentWork compact /></div>
-                    <a className={styles.otLink} href="/apply/ot" target="_blank" rel="noopener noreferrer"><span><strong>OT 자료 보기 <span aria-hidden="true">↗</span></strong><small>교육 방향 · 4주 커리큘럼 · 개인 프로젝트</small></span><span className={styles.otMeta}>8장 · 새 탭</span></a>
+                    <a className={styles.otLink} href="/apply/ot" target="_blank" rel="noopener noreferrer"><span><strong>소개 자료 보기 <span aria-hidden="true">↗</span></strong><small>교육 방향 · 4주 커리큘럼 · 과제와 개인 프로젝트</small></span><span className={styles.otMeta}>16장 · 새 탭</span></a>
                     <section className={styles.education} aria-labelledby="education-summary">
-                      <h2 id="education-summary">4주 커리큘럼과 개인 프로젝트</h2>
-                      <p>매 회차 1부에서는 그날의 개념과 산업 지식을 배우고, 2부에서는 실제 작업 시연을 본 뒤 직접 해 봅니다.</p>
+                      <h2 id="education-summary">4주 커리큘럼과 과제</h2>
+                      <p>매 회차 3시간은 1부 개념·산업 지식, 2부 실제 작업 시연과 실습, 3부 참여자 교류와 멘토링으로 구성됩니다.</p>
                       <details className={styles.educationDetails}>
                         <summary>무엇을 배우고 만들어보나요?<span aria-hidden="true">＋</span></summary>
                         <div className={styles.educationContent}>
                           <h3>4주의 흐름</h3>
                           <ol className={styles.weekList}>{weeks.map(({ title, principle }, index) => <li key={title}><span>{index + 1}주</span><div><strong>{title}</strong><p>{principle}</p></div></li>)}</ol>
                           <div className={styles.projectDetail}>
-                            <h3>3–4주차 · 두 가지 개인 프로젝트</h3>
-                            <p><strong>3주차 · 하던 일을 더 깊게</strong><br />반복하는 일 하나를 단계별 스킬로 연결합니다. 좋은 결과의 기준과 내가 승인할 지점을 정해 GitHub에 올립니다.</p>
-                            <p><strong>4주차 · 해 보지 못한 일에 도전하기</strong><br />새로운 주제를 골라 1분 이상의 소개 영상이나 직접 조작할 수 있는 3D를 프로젝트에 담습니다.</p>
-                            <p>과제마다 튜터의 피드백을 받고, 1:1 멘토링이 필요하면 따로 신청할 수 있습니다.</p>
+                            <h3>매주 과제와 3–4주차 개인 프로젝트</h3>
+                            <p><strong>매주 · 과제</strong><br />그 주 세션 내용을 내 일에 적용하는 과제를 여럿 하고, 해 본 과정을 기록으로 남깁니다.</p>
+                            <p><strong>3–4주차 · 개인 프로젝트</strong><br />운영진과 커피챗으로 내 관심사를 충분히 고민하고, 내게 레버리지가 가장 크고 유의미한 주제를 정합니다. 실제로 돌아가게 만들어 사람들에게 써 보게 하고, 나만의 레퍼런스로 남깁니다.</p>
+                            <p>매주 3부 멘토링 시간에 막힌 부분을 현장에서 풉니다.</p>
                             <small>신청할 때 프로젝트 주제를 정할 필요는 없습니다.</small>
                           </div>
                           <ProjectExamples compact />

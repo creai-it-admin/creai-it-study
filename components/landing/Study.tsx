@@ -96,7 +96,7 @@ export function Curriculum() {
         <h2 id="course-title">AI와 일하는 법을 바꾸는 4주</h2>
         <div className="course-body">
           <div className="week-list">
-            <p className="week-intro">매주 AI 산업의 변화와 기술 원리를 짚고, 튜터의 실제 작업을 따라 해 본 뒤 각자의 일에 적용합니다.</p>
+            <p className="week-intro">매 회차 3시간은 1부 개념·산업 지식, 2부 실제 작업 시연과 실습, 3부 참여자 교류와 멘토링으로 구성됩니다.</p>
             <div role="group" aria-label="주차별 수업 선택">
               {weeks.map(({ title }, i) => (
                 <button key={title} className="week" type="button" aria-pressed={week === i}
@@ -136,9 +136,9 @@ export function Projects() {
     <section id="projects" className="section projects" aria-labelledby="projects-title">
       <div className="wrap">
         <div className="project-heading">
-          <h2 id="projects-title">두 가지 개인 프로젝트</h2>
-          <p>3주차에는 늘 하던 일 하나를 골라 처음부터 끝까지 AI가 맡을 수 있도록 스킬을 연결합니다.<br />
-            4주차에는 해 보지 못했던 일에 도전합니다. 직접 만든 영상이나 조작할 수 있는 3D를 프로젝트에 담습니다.</p>
+          <h2 id="projects-title">과제와 개인 프로젝트</h2>
+          <p>여울은 세션만 듣고 끝나지 않습니다. 매주 그 주 세션 내용을 내 일에 적용하는 과제를 하고, 해 본 과정을 기록으로 남깁니다.<br />
+            3~4주차에는 운영진과의 커피챗으로 내게 레버리지가 가장 크고 유의미한 주제를 정해 개인 프로젝트를 진행하고, 나만의 레퍼런스를 남깁니다.</p>
         </div>
         <div className="project-body">
           <div className="project-list" role="group" aria-label="프로젝트 예시 선택">

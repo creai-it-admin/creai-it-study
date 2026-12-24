@@ -71,7 +71,7 @@ export default async function Landing() {
           <div className="join-info">
             <div>
               <h2>여울 참가 안내</h2>
-              <p>4주 10만 원 · 한 반 최대 8명<br />주말에 주 1회, 2시간씩 만납니다.</p>
+              <p>3기 · 4주 15만 원 · 정원 12명<br />1월 9일부터 매주 토요일 오후 3시–6시에 만납니다.</p>
               <Link href="/apply" className="btn btn--primary">참가 신청하기 <Arrow /></Link>
             </div>
             <StudyGuide />

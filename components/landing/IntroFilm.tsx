@@ -22,8 +22,8 @@ export function IntroFilm() {
       <dialog ref={dialog} id="film" aria-label="여울 교육 소개 영상" onClose={() => film.current?.pause()}
         onClick={event => { if (event.target === dialog.current) dialog.current.close(); }}>
         <button type="button" aria-label="영상 닫기" onClick={() => dialog.current?.close()}>×</button>
-        <video ref={film} src="/landing/foundation-intro.mp4" controls playsInline preload="none" aria-label="4주 교육 소개">
-          <track kind="captions" src="/landing/foundation-intro.ko.vtt" srcLang="ko" label="한국어 자막" default />
+        <video ref={film} src="/landing/yeoul-intro.mp4" controls playsInline preload="none" aria-label="4주 교육 소개">
+          <track kind="captions" src="/landing/yeoul-intro.ko.vtt" srcLang="ko" label="한국어 자막" default />
         </video>
       </dialog>
     </>

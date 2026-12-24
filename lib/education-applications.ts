@@ -3,6 +3,7 @@ export const TIME_BLOCKS = [
   { value: '10-12', day: '토요일', label: '토요일 10:00–12:00', time: '10:00–12:00', period: '오전' },
   { value: '12-14', day: '토요일', label: '토요일 12:00–14:00', time: '12:00–14:00', period: '낮' },
   { value: '14-16', day: '토요일', label: '토요일 14:00–16:00', time: '14:00–16:00', period: '오후' },
+  { value: 'sat-15-18', day: '토요일', label: '토요일 15:00–18:00', time: '15:00–18:00', period: '오후' }, // 3기: fixed schedule
   { value: 'sun-10-12', day: '일요일', label: '일요일 10:00–12:00', time: '10:00–12:00', period: '오전' },
   { value: 'sun-12-14', day: '일요일', label: '일요일 12:00–14:00', time: '12:00–14:00', period: '낮' },
   { value: 'sun-14-16', day: '일요일', label: '일요일 14:00–16:00', time: '14:00–16:00', period: '오후' },

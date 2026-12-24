@@ -27,3 +27,12 @@ test('availableFrom is a date threshold, with Korea-local past-date validation',
  assert.equal(parseApplication({ ...input, availableFrom: '2026-09-23' }, now).availableFrom.toISOString(), '2026-09-23T00:00:00.000Z');
  assert.throws(() => parseApplication(input, new Date('2026-09-26T15:00:00Z')), ApplicationInputError);
 });
+test('accepts what the 3기 form sends: the fixed Saturday block from the cohort start date', () => {
+ const before = parseApplication({ ...input, availableFrom: '2027-01-09', timeBlocks: ['sat-15-18'] }, new Date('2026-12-24T03:00:00Z'));
+ assert.deepEqual(before.timeBlocks, ['sat-15-18']);
+ assert.equal(before.availableFrom.toISOString(), '2027-01-09T00:00:00.000Z');
+ // After the start date the form sends today, which must still pass the past-date check.
+ const later = new Date('2027-01-12T03:00:00Z');
+ assert.equal(parseApplication({ ...input, availableFrom: koreaToday(later), timeBlocks: ['sat-15-18'] }, later).availableFrom.toISOString(), '2027-01-12T00:00:00.000Z');
+ assert.throws(() => parseApplication({ ...input, availableFrom: '2027-01-09', timeBlocks: ['sat-15-18'] }, later), ApplicationInputError);
+});

@@ -3,10 +3,14 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import Link from 'next/link';
 import { Arrow, usePageMotion } from '@/components/landing/Study';
-import { koreaToday, TIME_BLOCKS } from '@/lib/education-applications';
+import { koreaToday } from '@/lib/education-applications';
 import styles from './apply.module.css';
 
-const steps = ['기본 정보', '참여 일정', '확인 및 신청'];
+const steps = ['기본 정보', '일정 확인', '확인 및 신청'];
+// 3기 meets on fixed dates, so the form confirms them instead of asking for availability.
+const COHORT_START = '2027-01-09';
+const COHORT_BLOCK = 'sat-15-18';
+const sessions = [['1/9', '마인드셋'], ['1/16', '루프 엔지니어링'], ['1/23', '자동화 허브'], ['1/30', '본질을 보는 시각']];
 const fields = [
   { name: 'name', label: '이름', type: 'text', autoComplete: 'name', maxLength: 50, placeholder: '이름을 입력해 주세요' },
   { name: 'birthDate', label: '생년월일', type: 'date', autoComplete: 'bday' },
@@ -18,8 +22,6 @@ export default function ApplicationForm() {
   usePageMotion();
   const [step, setStep] = useState(0);
   const [today, setToday] = useState<string>();
-  const [blocks, setBlocks] = useState<string[]>([]);
-  const [start, setStart] = useState('');
   const [contact, setContact] = useState('');
   const [busy, setBusy] = useState(false);
   const [done, setDone] = useState(false);
@@ -27,7 +29,6 @@ export default function ApplicationForm() {
   const sending = useRef(false);
   const requestId = useRef<string | null>(null);
   const panel = useRef<HTMLDivElement>(null);
-  const selected = TIME_BLOCKS.filter(b => blocks.includes(b.value)).map(b => b.label).join(' / ');
 
   useEffect(() => { setToday(koreaToday()); }, []);
   function move(next: number) {
@@ -42,7 +43,7 @@ export default function ApplicationForm() {
 
   function fail(message: string, field?: string) {
     if (fields.some(f => f.name === field)) setStep(0);
-    if (field === 'availableFrom' || field === 'timeBlocks') setStep(1);
+    if (field === 'schedule') setStep(1);
     setError({ field, message });
     requestAnimationFrame(() => panel.current?.querySelector<HTMLInputElement>('[aria-invalid="true"]')?.focus());
   }
@@ -65,7 +66,7 @@ export default function ApplicationForm() {
       move(1);
       return;
     }
-    if (!blocks.length) return fail('참여 가능한 시간대를 하나 이상 선택해 주세요.', 'timeBlocks');
+    if (!data.has('schedule')) return fail('일정을 확인하고 체크해 주세요.', 'schedule');
     if (step === 1) return move(2);
     if (!data.has('consent')) return fail('개인정보 수집·이용에 동의해 주세요.', 'consent');
 
@@ -73,13 +74,14 @@ export default function ApplicationForm() {
     setBusy(true);
     setError(null);
     requestId.current ??= crypto.randomUUID();
+    const now = koreaToday();
     try {
       const response = await fetch('/api/applications', {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           id: requestId.current, name: data.get('name'), birthDate: data.get('birthDate'),
-          phone: data.get('phone'), referral: data.get('referral'), availableFrom: start,
-          timeBlocks: blocks, consent: data.get('consent') === 'on',
+          phone: data.get('phone'), referral: data.get('referral'), availableFrom: now > COHORT_START ? now : COHORT_START,
+          timeBlocks: [COHORT_BLOCK], consent: data.get('consent') === 'on',
         }),
       });
       const result = await response.json();
@@ -101,8 +103,8 @@ export default function ApplicationForm() {
   const summary = (
     <dl className={styles.summary}>
       <div><dt>연락처</dt><dd>{contact}</dd></div>
-      <div><dt>시작 가능일</dt><dd>{start.replaceAll('-', '. ')}</dd></div>
-      <div><dt>참여 시간대</dt><dd>{selected}</dd></div>
+      <div><dt>일정</dt><dd>1월 9일부터 4주 · 매주 토요일 오후 3시–6시</dd></div>
+      <div><dt>장소</dt><dd>연세대학교 도서관</dd></div>
     </dl>
   );
 
@@ -113,7 +115,7 @@ export default function ApplicationForm() {
         <div className={styles.success} role="status">
           <span aria-hidden="true">✓</span>
           <h2>신청이 접수되었습니다.</h2>
-          <p>일정이 맞는 분들과 반을 편성한 뒤, 남겨 주신 번호로 장소와 결제 방법을 안내합니다.</p>
+          <p>운영진이 남겨 주신 번호로 연락드려 세부 공간과 결제 방법을 안내합니다.</p>
           {summary}
           <Link href="/" className={styles.next}>교육 소개로 돌아가기 <Arrow /></Link>
         </div>
@@ -136,31 +138,17 @@ export default function ApplicationForm() {
             </label>)}
           </fieldset>
           <fieldset hidden={step !== 1}>
-            <legend>참여 일정</legend>
-            <p>4주간 가능한 시간을 모두 골라 주세요. 선택한 시간대 중 하나로 반을 편성합니다.</p>
-            <label htmlFor="availableFrom">시작 가능일
-              <input id="availableFrom" className={styles.input} name="availableFrom" type="date" min={today}
-                value={start} onChange={e => setStart(e.target.value)} required aria-invalid={error?.field === 'availableFrom'}
-                aria-describedby={error?.field === 'availableFrom' ? 'availableFrom-error' : undefined} />
-              {message('availableFrom')}
+            <legend>3기 일정</legend>
+            <p>매주 토요일 오후 3시–6시, 연세대학교 도서관에서 만납니다. 세부 공간은 확정되면 안내합니다.</p>
+            <dl className={styles.summary}>
+              {sessions.map(([date, topic], i) => <div key={date}><dt>{date} 토</dt><dd>Week {i + 1} · {topic}</dd></div>)}
+            </dl>
+            <label className={styles.consent}>
+              <input type="checkbox" name="schedule" disabled={busy} aria-invalid={error?.field === 'schedule'}
+                aria-describedby={error?.field === 'schedule' ? 'schedule-error' : undefined} />
+              위 일정으로 참여할 수 있습니다
             </label>
-            {(['토요일', '일요일'] as const).map(day => (
-              <fieldset className={styles.day} key={day}>
-                <legend>{day}</legend>
-                <div className={styles.slots}>
-                  {TIME_BLOCKS.filter(block => block.day === day).map(block => (
-                    <label key={block.value}>
-                      <input type="checkbox" name="timeBlocks" value={block.value} aria-label={block.label}
-                        aria-invalid={error?.field === 'timeBlocks'} aria-describedby={error?.field === 'timeBlocks' ? 'timeBlocks-error' : undefined}
-                        checked={blocks.includes(block.value)}
-                        onChange={e => setBlocks(prev => e.target.checked ? [...prev, block.value] : prev.filter(v => v !== block.value))} />
-                      <span>{block.time}</span>
-                    </label>
-                  ))}
-                </div>
-              </fieldset>
-            ))}
-            {message('timeBlocks')}
+            {message('schedule')}
           </fieldset>
           <fieldset hidden={step !== 2}>
             <legend>확인 및 신청</legend>
@@ -178,18 +166,18 @@ export default function ApplicationForm() {
                 aria-describedby={error?.field === 'consent' ? 'consent-error' : 'consent-info'} />
               개인정보 수집·이용에 동의합니다 (필수)
             </label>
-            <small id="consent-info">CREAI+IT는 이름, 생년월일, 전화번호, 유입 경로, 가능 일정을 반 편성과 참여 안내에 사용합니다. 동의를 거부할 수 있으나 신청 접수는 어렵습니다.</small>
+            <small id="consent-info">CREAI+IT는 이름, 생년월일, 전화번호, 유입 경로, 일정 확인 내용을 참여 확정과 안내에 사용합니다. 동의를 거부할 수 있으나 신청 접수는 어렵습니다.</small>
             {message('consent')}
           </fieldset>
-          {error && (!error.field || ['form', 'id'].includes(error.field)) && <p role="alert" className={styles.error}>{error.message}</p>}
+          {error && (!error.field || ['form', 'id', 'availableFrom', 'timeBlocks'].includes(error.field)) && <p role="alert" className={styles.error}>{error.message}</p>}
           <div className={styles.actions}>
             {step > 0 && <button className={styles.previous} type="button" disabled={busy} onClick={() => move(step - 1)}>이전</button>}
             <button className={styles.next} disabled={busy} type="submit">
-              {busy ? '접수 중…' : ['참여 일정 선택하기', '신청 내용 확인하기', '참가 신청하기'][step]}
+              {busy ? '접수 중…' : ['일정 확인하기', '신청 내용 확인하기', '참가 신청하기'][step]}
               <Arrow />
             </button>
           </div>
-          <p role="status" className={styles.note}>{busy ? '신청서를 보내고 있습니다.' : '일정과 장소를 확인한 뒤 참여를 확정합니다.'}</p>
+          <p role="status" className={styles.note}>{busy ? '신청서를 보내고 있습니다.' : '신청만으로 결제나 참여가 확정되지 않습니다.'}</p>
         </form>
       )}
     </div>

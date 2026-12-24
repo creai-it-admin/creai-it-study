@@ -24,9 +24,9 @@ export default function ApplyGuide({ children }: { children: ReactNode }) {
             <h2 id="guide-title">여울 수업 미리보기</h2>
             <button type="button" onClick={() => dialog.current?.close()} aria-label="미리보기 닫기">×</button>
           </div>
-          <video ref={video} src="/landing/foundation-intro.mp4" controls playsInline preload="none"
-            poster="/landing/foundation-intro-poster.jpg" aria-label="여울 교육 소개 영상">
-            <track kind="captions" src="/landing/foundation-intro.ko.vtt" srcLang="ko" label="한국어 자막" default />
+          <video ref={video} src="/landing/yeoul-intro.mp4" controls playsInline preload="none"
+            poster="/landing/yeoul-intro-poster.jpg" aria-label="여울 교육 소개 영상">
+            <track kind="captions" src="/landing/yeoul-intro.ko.vtt" srcLang="ko" label="한국어 자막" default />
           </video>
           {children}
         </div>
