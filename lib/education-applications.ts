@@ -1,9 +1,12 @@
+const COHORT_BLOCK = 'sat-14-17';
+
 // Preserve existing Saturday values so earlier applications and filters remain valid.
 export const TIME_BLOCKS = [
   { value: '10-12', day: '토요일', label: '토요일 10:00–12:00', time: '10:00–12:00', period: '오전' },
   { value: '12-14', day: '토요일', label: '토요일 12:00–14:00', time: '12:00–14:00', period: '낮' },
   { value: '14-16', day: '토요일', label: '토요일 14:00–16:00', time: '14:00–16:00', period: '오후' },
-  { value: 'sat-15-18', day: '토요일', label: '토요일 15:00–18:00', time: '15:00–18:00', period: '오후' }, // 3기: fixed schedule
+  { value: COHORT_BLOCK, day: '토요일', label: '토요일 14:00–17:00', time: '14:00–17:00', period: '오후' },
+  { value: 'sat-15-18', day: '토요일', label: '토요일 15:00–18:00', time: '15:00–18:00', period: '오후' },
   { value: 'sun-10-12', day: '일요일', label: '일요일 10:00–12:00', time: '10:00–12:00', period: '오전' },
   { value: 'sun-12-14', day: '일요일', label: '일요일 12:00–14:00', time: '12:00–14:00', period: '낮' },
   { value: 'sun-14-16', day: '일요일', label: '일요일 14:00–16:00', time: '14:00–16:00', period: '오후' },
@@ -36,10 +39,10 @@ export function parseApplication(input: unknown, now = new Date()) {
   const phone = text('phone', '휴대전화 번호', 20).replace(/[\s-]/g, '');
   if (!/^01[016789]\d{7,8}$/.test(phone)) throw new ApplicationInputError('phone', '연락 가능한 휴대전화 번호를 입력해 주세요.');
   const referral = text('referral', '알게 된 경로', 100);
-  const availableFrom = dateOnly(data.availableFrom, 'availableFrom');
-  if (availableFrom.toISOString().slice(0,10) < koreaToday(now)) throw new ApplicationInputError('availableFrom', '오늘부터 참여 가능한 시작일을 선택해 주세요.');
-  const timeBlocks = data.timeBlocks;
-  if (!Array.isArray(timeBlocks) || !timeBlocks.length || timeBlocks.length > TIME_BLOCKS.length || timeBlocks.some(v => !TIME_BLOCKS.some(b => b.value === v))) throw new ApplicationInputError('timeBlocks', '참여 가능한 시간대를 하나 이상 선택해 주세요.');
   if (data.consent !== true) throw new ApplicationInputError('consent', '신청 접수를 위한 개인정보 수집·이용에 동의해 주세요.');
-  return { id, name, birthDate, phone, referral, availableFrom, timeBlocks: TIME_BLOCKS.filter(b => timeBlocks.includes(b.value)).map(b => b.value) };
+  return {
+    id, name, birthDate, phone, referral,
+    availableFrom: new Date('2027-01-09T00:00:00Z'),
+    timeBlocks: [COHORT_BLOCK],
+  };
 }

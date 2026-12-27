@@ -3,8 +3,8 @@ import { DECK_CSP, streamMedia } from '@/lib/storage';
 // Publish only the one deck chosen for the application page: the 여울 3기 recruiting deck (16 slides).
 // It replaced Foundation OT v2 (library/211cc024-…/decks/72c9bb61-….html) here on 2026-12-24.
 // Other uploads remain private until explicitly selected for publication.
-const PUBLIC_OT_PATH = 'apply/intro/dc3dd8a2-01e4-4be9-83cc-4b7db4e61e5f.html';
-const PUBLIC_OT_ETAG = '"intro-dc3dd8a2-01e4-4be9-83cc-4b7db4e61e5f"';
+const PUBLIC_OT_PATH = 'apply/intro/e7407d02-f1fd-4289-8a4d-477e8e2767a3.html';
+const PUBLIC_OT_ETAG = '"intro-e7407d02-f1fd-4289-8a4d-477e8e2767a3"';
 const CACHE_CONTROL = 'public, max-age=3600, s-maxage=86400, stale-while-revalidate=604800';
 
 export async function GET(req: Request) {

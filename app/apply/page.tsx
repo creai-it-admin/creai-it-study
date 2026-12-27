@@ -8,7 +8,7 @@ import ApplicationForm from './ApplicationForm';
 import ApplyGuide from './ApplyIntroFilm';
 import styles from './apply.module.css';
 const title = '여울 AI 스터디 참가 신청 | CREAI+IT';
-const description = 'AI로 내 전공과 진로에 필요한 일을 직접 해보는 4주. 3기는 1월 9일 개강, 매주 토요일 오후 3시–6시에 만납니다.';
+const description = 'AI로 내 전공과 진로에 필요한 일을 직접 해보는 4주. 3기는 1월 9일 개강, 매주 토요일 오후 2시–5시에 만납니다.';
 const images = [shareImage];
 export const metadata: Metadata = {
   title, description, alternates: { canonical: '/apply' },
@@ -41,7 +41,7 @@ export default function ApplyPage() {
                 <div className="hero__text">
                   <div className={styles.eyebrow}><i aria-hidden="true" />Yeoul　/　AI Learning Community</div>
                   <h1 id="apply-title" data-enter-whole="">여울 AI 스터디 <br />참가 신청<span>.</span></h1>
-                  <p className={`hero__lead ${styles.lead}`}>3기는 1월 9일부터 매주 토요일 오후 3시–6시에 만납니다.<br />신청을 남기면 운영진이 세부 공간과 결제 방법을 안내합니다.</p>
+                  <p className={`hero__lead ${styles.lead}`}>3기는 1월 9일부터 매주 토요일 오후 2시–5시에 만납니다.<br />신청을 남기면 운영진이 세부 공간과 결제 방법을 안내합니다.</p>
                   <dl className={styles.facts}>
                     <div><dt>수업</dt><dd>4주 · 주 1회 3시간</dd></div>
                     <div><dt>정원</dt><dd>12명</dd></div>
