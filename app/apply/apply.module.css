@@ -204,7 +204,8 @@
 }
 @media (max-width: 620px) {
   .intro { padding: 18px 0 8px; }
-  .intro .eyebrow, .intro .lead { display: none; }
+  .intro .eyebrow, .intro .lead span { display: none; }
+  .intro .lead { margin-top: 10px; font-size: 15px; text-wrap: balance; }
   .intro .facts { margin: 18px 0 5px; }
   .intro .facts dt { margin-bottom: 1px; font-size: 13px; }
   .intro .preview { font-size: 14px; }

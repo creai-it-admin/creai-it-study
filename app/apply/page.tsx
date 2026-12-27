@@ -41,7 +41,7 @@ export default function ApplyPage() {
                 <div className="hero__text">
                   <div className={styles.eyebrow}><i aria-hidden="true" />Yeoul　/　AI Learning Community</div>
                   <h1 id="apply-title" data-enter-whole="">여울 AI 스터디 <br />참가 신청<span>.</span></h1>
-                  <p className={`hero__lead ${styles.lead}`}>3기는 1월 9일부터 매주 토요일 오후 2시–5시에 만납니다.<br />신청을 남기면 운영진이 세부 공간과 결제 방법을 안내합니다.</p>
+                  <p className={`hero__lead ${styles.lead}`}>3기는 1월 9일부터 매주 토요일 오후 2시–5시에 만납니다.<span><br />신청을 남기면 운영진이 세부 공간과 결제 방법을 안내합니다.</span></p>
                   <dl className={styles.facts}>
                     <div><dt>수업</dt><dd>4주 · 주 1회 3시간</dd></div>
                     <div><dt>정원</dt><dd>12명</dd></div>
