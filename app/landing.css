@@ -1,307 +1,665 @@
-/* 여울 · public landing only. Keep the application shell and its theme intact. */
-/* Subset of the variable face in the course decks. See /landing/OFL.txt. */
-@font-face {
-  font-family: "Yeoul Sans";
-  src: url("/landing/yeoul-sans.woff2") format("woff2");
-  font-weight: 100 900;
-  font-display: swap;
-}
-/* Apply the landing font before the streamed header paints, also on mobile. */
-:root:has(meta[name="page-type"][content="software"]) {
-  --font-kr: "Yeoul Sans", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
-}
+@font-face { font-family: YeoulLanding; src: url(/landing/yeoul-3.woff2) format('woff2'); font-weight: 100 900; font-display: swap; }
 body:has(> main.yeoul) {
-  --ink: #091328;
-  --bg: #fff;
-  --accent: #0057ef;
-  --action: var(--accent);
-  --muted: #46526b;
-  --line: #d2dcec;
-  --nav: 80px;
-  --s-2: 8px;
-  --side: clamp(48px, 6.25vw, 128px);
-  --latin: var(--font-outfit), var(--font-kr);
-  background: var(--bg);
-  color: var(--ink);
-  font-family: var(--font-kr);
-  letter-spacing: -.035em;
+  --ink: #0c1b39;
+  --txt: #364660;
+  --mutedtext: #54637b;
+  --blue: #0054e7;
+  --pale: #edf4ff;
+  --line: #d6e0f0;
+  --sheet: #fff;
+  --edge: clamp(19px,4.5vw,46px);
+  --family: YeoulLanding,var(--font-kr);
+}
+.yeoul * { box-sizing: border-box; }
+body:has(> main.yeoul) {
+  margin: 0;
+  padding: 0;
+  font-family: var(--family);
+  letter-spacing: -.022em;
   word-break: keep-all;
   overflow-wrap: anywhere;
-  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: 100%;
+  background: #f4f6fa;
+  color: var(--ink);
 }
-body:has(> main.yeoul) .wrap { width: min(calc(100% - 2 * var(--side)), 1450px); margin-inline: auto; }
-body:has(> main.yeoul) :is(button, summary) { cursor: pointer; letter-spacing: inherit; }
-body:has(> main.yeoul) :is(a, button, summary) { scroll-margin-top: calc(var(--nav) + 15px); }
-body:has(> main.yeoul) :is(a, button, summary):focus-visible { outline: 3px solid #0070e8; outline-offset: 3px; }
-body:has(> main.yeoul) :is(h1, h2, h3, p) { margin: 0; }
-body:has(> main.yeoul) h2 { font-size: clamp(40px, 4.2vw, 76px); font-weight: 730; line-height: 1.16; letter-spacing: -.05em; }
-body:has(> main.yeoul) .btn, body:has(> main.yeoul) .member {
-  display: inline-flex; align-items: center; justify-content: center; gap: 12px;
-  min-height: 56px; padding-inline: 27px; font-size: 17px; font-weight: 650;
-  border-radius: 99px; white-space: nowrap;
+.yeoul h1, .yeoul h2, .yeoul h3, .yeoul p, .yeoul ul, .yeoul ol, .yeoul figure, .yeoul dl, .yeoul dd { margin: 0; }
+.yeoul button, .yeoul a { color: inherit; font: inherit; letter-spacing: inherit; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+.yeoul button { appearance: none; cursor: pointer; background: transparent; border: 0; padding: 0; }
+.yeoul a { text-decoration: none; }
+.yeoul button, .yeoul a { transition: background-color .16s,color .16s,transform .16s; }
+.yeoul button:active, .yeoul a:active { transform: translateY(1px); }
+.yeoul a:focus-visible, .yeoul button:focus-visible, .yeoul summary:focus-visible { outline: 3px solid #1584ee; outline-offset: 2px; }
+.yeoul .skip { position: fixed; left: 10px; top: -100px; z-index: 12; background: var(--sheet); padding: 10px; }
+.yeoul .skip:focus { top: 6px; }
+main.yeoul {
+  line-height: normal;
+  color: var(--ink);
+  background: var(--sheet);
+  margin: 0 auto;
+  max-width: 940px;
+  container-type: inline-size;
+  isolation: isolate;
+  overflow: clip;
 }
-body:has(> main.yeoul) .btn { box-shadow: none; }
-body:has(> main.yeoul) .btn--primary { border: 0; background: var(--action); color: white; }
-body:has(> main.yeoul) .watch {
-  display: inline-flex; min-height: 50px; align-items: center; justify-content: center; gap: 10px;
-  white-space: nowrap; font-size: 17px; font-weight: 620; padding-inline: 14px; transition: color .16s, transform .16s;
+.yeoul .inside { margin-inline: var(--edge); }
+.yeoul .top { display: flex; justify-content: space-between; align-items: center; gap: 10px; min-height: 70px; }
+.yeoul .logotype { display: flex; align-items: center; gap: 12px; }
+.yeoul .logotype strong { font-weight: 845; letter-spacing: -.068em; font-size: 33px; line-height: 1.1; }
+.yeoul .logotype b { color: var(--blue); }
+.yeoul .logotype span { border-left: 1px solid var(--line); padding-left: 12px; font-size: 14px; font-weight: 670; color: var(--txt); }
+.yeoul .top a, .yeoul .link { min-height: 44px; display: inline-flex; align-items: center; gap: 5px; font-size: 14px; font-weight: 680; color: var(--blue); }
+.yeoul .arrow {
+  height: 16px;
+  width: 16px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8;
+  transition: transform .18s;
 }
-body:has(> main.yeoul) .watch svg { width: 30px; height: 30px; padding: 6px; border-radius: 50%; border: 1.5px solid currentColor; }
-body:has(> main.yeoul) .watch:hover { color: var(--accent); transform: translateY(-1px); }
-body:has(> main.yeoul) .watch:active { transform: scale(.98); }
-body:has(> main.yeoul) :is(.btn, .member, .read-journal) svg { transition: translate .18s ease; }
-body:has(> main.yeoul) :is(.btn--primary, .member, .read-journal):hover svg { translate: 2px -2px; }
-body:has(> main.yeoul) .skip-link {
-  position: fixed; top: -100px; left: var(--side); padding: 12px 18px;
-  background: #fff; font-weight: 700; z-index: 10;
-}
-body:has(> main.yeoul) .skip-link:focus { top: 12px; }
-body:has(> main.yeoul) .nav { position: fixed; inset: 0 0 auto; z-index: 5; background: white; border-bottom: 1px solid #e9edf4; }
-body:has(> main.yeoul) .nav .wrap { height: calc(var(--nav) - 1px); display: flex; align-items: center; justify-content: space-between; }
-body:has(> main.yeoul) .wordmark { display: inline-flex; align-items: center; min-height: 44px; font: 760 26px/1 var(--latin); letter-spacing: -.055em; }
-body:has(> main.yeoul) .wordmark > span:last-child { color: var(--accent); }
-body:has(> main.yeoul) .symbol { position: relative; display: block; width: 34px; height: 38px; margin-right: 9px; overflow: hidden; }
-body:has(> main.yeoul) .symbol img { position: absolute; width: 46px; max-width: none; left: -5.5px; top: -14.7px; }
-body:has(> main.yeoul) .nav__links { display: flex; gap: clamp(22px, 3vw, 56px); }
-body:has(> main.yeoul) .nav__links a, body:has(> main.yeoul) .end-links a, body:has(> main.yeoul) .downlink {
-  position: relative; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-size: 16px; font-weight: 560;
-}
-body:has(> main.yeoul) :is(.nav__links, .end-links) a::after {
-  content: ''; position: absolute; inset: auto 0 6px; height: 1.5px; background: currentColor;
-  transform: scaleX(0); transform-origin: left; transition: transform .18s;
-}
-body:has(> main.yeoul) :is(.nav__links, .end-links) a:is(:hover, [aria-current])::after { transform: scaleX(1); }
-body:has(> main.yeoul) .member { background: var(--ink); color: white; font-size: 15px; gap: 10px; min-height: 44px; padding-inline: 21px; transition: background .18s; }
-body:has(> main.yeoul) .member:hover { background: #24375a; }
-body:has(> main.yeoul) .member svg { width: 17px; }
-body:has(> main.yeoul) .menu-toggle { display: none; }
+.yeoul a:hover .arrow { transform: translate(2px,-2px); }
+.yeoul a.link:hover, .yeoul .top a:hover { text-decoration: underline; text-underline-offset: 4px; }
 
-/* Lead with the work students published. */
-body:has(> main.yeoul) .hero { min-height: 100svh; display: flex; border-bottom: 1px solid var(--line); }
-body:has(> main.yeoul) .hero .wrap { position: relative; display: flex; align-items: center; padding: calc(var(--nav) + 48px) 0 106px; }
-body:has(> main.yeoul) .hero-text { width: 100%; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; gap: 6%; }
-body:has(> main.yeoul) .hero__text { width: fit-content; max-width: 100%; }
-body:has(> main.yeoul) .program {
-  display: flex; gap: 12px; align-items: center; color: #174fb9;
-  font: 550 clamp(14px, 1.13vw, 20px)/1.4 var(--latin); letter-spacing: .01em; margin-bottom: clamp(22px, 3.6svh, 42px);
+/* 지난 기수 체험 */
+.yeoul .case { background: #f0f5ff; padding: clamp(24px,4.2cqw,42px) var(--edge); }
+.yeoul .kicker { font-size: 13px; color: var(--blue); font-weight: 720; letter-spacing: -.016em; line-height: 1.5; }
+.yeoul h3 { font-size: 18px; font-weight: 700; line-height: 1.4; letter-spacing: -.035em; }
+.yeoul p { font-size: clamp(15px,2.2cqw,17px); line-height: 1.6; font-weight: 455; color: var(--txt); }
+.yeoul p strong { color: var(--ink); font-weight: 690; }
+.yeoul .kicker+h2 { margin-top: 6px; }
+.yeoul .content { display: grid; grid-template-columns: 1fr 1.37fr; gap: 5.8%; align-items: center; margin-top: 22px; }
+.yeoul .apply { display: flex; justify-content: space-between; align-items: center; gap: 18px; }
+.yeoul .action {
+  border-radius: 12px;
+  font-size: 17px;
+  font-weight: 680;
+  color: white;
+  background: var(--blue);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 0 24px;
+  min-height: 54px;
+  text-align: center;
 }
-body:has(> main.yeoul) .program i {
-  width: 24px; height: 15px; transform: skewX(-26deg); margin-left: 4px;
-  background: repeating-linear-gradient(to right, var(--accent) 0 5px, transparent 5px 9px);
+.yeoul .action:hover { background: #003fb8; transform: translateY(-2px); }
+.yeoul .action:active { transform: translateY(1px); }
+.yeoul .action .arrow { width: 19px; height: 19px; }
+@media (prefers-reduced-motion:reduce) {
+  .yeoul *, .yeoul *::before, .yeoul *::after { animation: none !important; transition: none !important; }
 }
-body:has(> main.yeoul) h1 { font-size: min(6.08vw, 10.7svh, 104px); font-weight: 765; line-height: 1.11; letter-spacing: -.055em; word-spacing: .025em; color: #080f1d; }
-body:has(> main.yeoul) h1 span { color: var(--accent); }
-body:has(> main.yeoul) .hero__lead { font-size: clamp(17px, 1.44vw, 24px); font-weight: 470; line-height: 1.58; color: #3b465b; margin-top: clamp(20px, 3.3svh, 35px); }
-body:has(> main.yeoul) .btn-row { display: flex; align-items: center; gap: 12px; margin-top: clamp(28px, 5svh, 52px); }
-body:has(> main.yeoul) .downlink { position: absolute; left: 0; bottom: 5%; font-size: 14px; color: var(--muted); font-weight: 530; }
-body:has(> main.yeoul) .downlink svg { rotate: 135deg; width: 17px; transition: translate .18s; }
-body:has(> main.yeoul) .downlink:hover svg { translate: 0 3px; }
-body:has(> main.yeoul) dialog { position: fixed; inset: 0; margin: auto; width: min(1024px, 90vw, 148svh); padding: 0; border: 0; overflow: visible; background: #091328; }
-body:has(> main.yeoul) dialog::backdrop { background: rgb(4 12 26 / .86); }
-body:has(> main.yeoul) dialog video { display: block; width: 100%; aspect-ratio: 16 / 9; }
-body:has(> main.yeoul) dialog button { position: absolute; right: 0; bottom: 100%; width: 48px; height: 48px; font-size: 34px; line-height: 1; color: white; }
-html:has(.yeoul dialog[open]) { overflow: hidden; }
+.yeoul .demo {
+  background: #fff;
+  border: 1px solid #cfddf3;
+  border-radius: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: clamp(16px,3cqw,26px);
+  box-shadow: 0 6px 15px #193c8307;
+}
+.yeoul .demo-top { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+.yeoul .demo-top strong { font-size: 15px; font-weight: 710; letter-spacing: -.03em; }
+.yeoul .demo-top span { font-size: 12px; color: var(--mutedtext); font-weight: 520; }
+.yeoul .work { font-weight: 510; letter-spacing: -.036em; text-wrap: pretty; font-size: clamp(17px,2.8cqw,23px); line-height: 1.5; margin: 0; }
+.yeoul .work mark { background: #d9e8ff; color: #003ec1; font-weight: 670; border-radius: 2px; padding: 0 .08em; }
+.yeoul .try {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  align-self: stretch;
+  min-height: 46px;
+  padding: 8px 14px;
+  color: white;
+  background: var(--blue);
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 660;
+}
+.yeoul .try:hover { background: #0042bf; transform: translateY(-1px); }
+.yeoul .try svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.8; }
+.yeoul .try[aria-pressed=true] { color: var(--blue); background: var(--pale); }
+.yeoul .try[aria-pressed=true]:hover { background: #dceaff; }
+.yeoul .demo [aria-live=polite]>*:not([hidden]) { animation: yeoul-arrive .24s ease-out; }
+.yeoul .case-story { font-size: clamp(15px,2.18cqw,17px); line-height: 1.62; }
+.yeoul .case-story .link { margin-top: 4px; }
+.yeoul .case-story h3 { font-size: clamp(18px,2.75cqw,25px); line-height: 1.36; font-weight: 730; margin: 5px 0 10px; letter-spacing: -.04em; text-wrap: balance; }
+.yeoul .content .case-story { grid-row: 1; grid-column: 1; }
+.yeoul .content .demo { grid-column: 2; grid-row: 1; }
+.yeoul .signup { border-top: 1px solid var(--line); padding: clamp(24px,4cqw,36px) 0 26px; }
+.yeoul .signup h2 { font-size: clamp(23px,3.1cqw,30px); }
+.yeoul .signup p { font-size: 15px; line-height: 1.5; margin: 8px 0 0; }
+.yeoul .signup .small { font-size: 13px; color: var(--mutedtext); margin: 5px 0 0; line-height: 1.55; }
+.yeoul .signup .where { font-weight: 590; color: var(--txt); }
+.yeoul .cta { flex-shrink: 0; text-align: center; }
+.yeoul .cta a { width: 100%; }
+.yeoul .cta .small { margin-top: 9px; }
+.yeoul .org {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  margin-top: 22px;
+  border-top: 1px solid var(--line);
+  padding-top: 15px;
+  font-size: 13px;
+  font-weight: 580;
+  color: var(--mutedtext);
+}
+.yeoul .org span:last-child { margin-left: auto; }
+.yeoul .org img { width: 22px; height: 29px; object-fit: contain; }
+.yeoul .case .lead-in { display: flex; align-items: center; gap: 8px; }
+.yeoul .case .lead-in:before { content: ""; display: block; background: var(--blue); width: 18px; height: 2px; }
+.yeoul .case-story .kicker { color: var(--mutedtext); }
+.yeoul .demo .memo { font-size: 14px; line-height: 1.55; letter-spacing: -.018em; color: #465777; background: #f4f6fb; padding: 12px 14px; border-radius: 9px; }
+.yeoul .memo b { display: block; font-size: 12px; color: var(--mutedtext); margin-bottom: 4px; }
+.yeoul .work small { display: block; color: var(--blue); font-weight: 685; letter-spacing: -.01em; font-size: 13px; margin-bottom: 6px; }
+.yeoul .status { border-top: 1px solid var(--line); padding-top: 12px; margin-top: 14px; font-size: 14px; line-height: 1.5; }
+.yeoul .status b { color: var(--ink); }
+.yeoul .explain { font-size: 14px; font-weight: 540; line-height: 1.5; color: var(--txt); }
+.yeoul .samplecards { display: grid; grid-template-columns: repeat(3,1fr); gap: 6px; margin: 4px 0 0; }
+.yeoul .samplecards>div {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  aspect-ratio: .73;
+  background: var(--blue);
+  padding: 10px;
+  border-radius: 6px;
+  color: #fff;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+.yeoul .samplecards>div:nth-child(2) { background: #d8e8ff; color: #0c2859; }
+.yeoul .samplecards>div:nth-child(3) { background: var(--ink); color: #fff; }
+.yeoul .samplecards b { display: block; font-size: clamp(14px,1.95cqw,18px); line-height: 1.28; font-weight: 690; letter-spacing: -.036em; }
+.yeoul .samplecards span { display: block; font-size: 11px; font-weight: 640; letter-spacing: .01em; margin-bottom: 9px; }
+.yeoul .samplecards svg { width: 64%; height: auto; max-height: 50px; align-self: flex-end; margin-top: 10px; opacity: .96; }
+.yeoul .samplecards>div:nth-child(2) svg { color: var(--blue); }
+.yeoul .samplecards>div:nth-child(3) svg { color: #9dcfff; }
+.yeoul .figures { position: absolute; width: 0; height: 0; overflow: hidden; }
+.yeoul .beginner { border-top: 1px solid var(--line); }
+.yeoul .beginner summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  min-height: 56px;
+  list-style: none;
+  font-weight: 630;
+  font-size: 15px;
+  cursor: pointer;
+  line-height: 1.4;
+  letter-spacing: -.025em;
+}
+.yeoul .beginner summary::-webkit-details-marker { display: none; }
+.yeoul .beginner summary::after { content: "+"; font-size: 21px; color: var(--blue); font-weight: 500; }
+.yeoul .beginner[open] summary::after { content: "−"; }
+.yeoul .beginner p { font-size: 15px; line-height: 1.6; padding-bottom: 18px; }
+.yeoul .proof { border-top: 1px solid var(--line); margin-inline: var(--edge); }
+.yeoul .proof>summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 59px;
+  list-style: none;
+  font-weight: 670;
+  font-size: 15px;
+  line-height: 1.45;
+  cursor: pointer;
+  padding-block: 13px;
+}
+.yeoul .proof>summary::-webkit-details-marker { display: none; }
+.yeoul .proof>summary:after { content: "+"; font-size: 21px; color: var(--blue); font-weight: 500; }
+.yeoul .proof[open]>summary:after { content: "−"; }
+.yeoul .proof>summary:hover, .yeoul .beginner>summary:hover { color: var(--blue); }
+.yeoul .proof .case { margin-inline: calc(0px - var(--edge)); }
+.yeoul .proof .case+.case { border-top: 1px solid var(--line); }
+.yeoul .proof[open]>summary { color: var(--blue); }
+.yeoul .proof-note { font-size: 14px; color: var(--mutedtext); }
+.yeoul .records { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 20px; margin: 12px 0; }
+.yeoul .records a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 15px;
+  min-height: 54px;
+  color: var(--ink);
+  font-weight: 600;
+  line-height: 1.4;
+}
+.yeoul .records .arrow { color: var(--blue); }
+.yeoul .practice { background: var(--pale); border-radius: 10px; margin: 8px 0; }
+.yeoul .practice:last-child { margin-bottom: 21px; }
+.yeoul .practice>summary { cursor: pointer; color: var(--blue); font-size: 14px; font-weight: 620; padding: 13px 15px; line-height: 1.45; }
+.yeoul .practice .case { margin: 0; background: transparent; padding: 0 15px 20px; }
+.yeoul .practice .case h2, .yeoul .practice .lead-in { display: none; }
+.yeoul .practice .content { margin-top: 0; }
+.yeoul .practice .case-story p { font-size: 15px; }
+.yeoul .practice .case-story h3 { font-size: 20px; }
+.yeoul .practice .work { font-size: 18px; }
+.yeoul .practice .demo { padding: 15px; box-shadow: none; }
 
-/* Teaching, practice and people. */
-body:has(> main.yeoul) .section, body:has(> main.yeoul) .closing { min-height: 100svh; display: flex; align-items: stretch; }
-body:has(> main.yeoul) :is(.section, .closing) > .wrap {
-  display: flex; flex-direction: column; padding-block: max(calc(var(--nav) + 36px), 14svh) 8svh;
+/* 소개와 고민 선택 */
+.yeoul .hero { position: relative; isolation: isolate; padding: clamp(20px,3.1cqw,36px) var(--edge) clamp(38px,6cqw,60px); }
+.yeoul .hero img {
+  position: absolute;
+  inset: auto 0 0 auto;
+  height: 100%;
+  width: 68%;
+  object-fit: cover;
+  object-position: 76% bottom;
+  z-index: -1;
+  mask-image: linear-gradient(90deg,transparent 1%,rgba(0,0,0,.05) 20%,#000 56%);
 }
-body:has(> main.yeoul) .course-body, body:has(> main.yeoul) .project-body, body:has(> main.yeoul) .join-info {
-  flex: 1; display: grid; grid-template-columns: repeat(12, 1fr); align-items: start; gap: 24px; align-content: center;
+.yeoul h1 { font-size: clamp(29px,5.35cqw,52px); line-height: 1.19; letter-spacing: -.06em; font-weight: 795; animation: yeoul-arrive .28s ease-out; }
+.yeoul em { font-style: normal; color: var(--blue); }
+.yeoul .hero .meta {
+  display: flex;
+  gap: 5px 10px;
+  align-items: center;
+  flex-wrap: wrap;
+  font-size: clamp(13px,1.9cqw,16px);
+  font-weight: 615;
+  margin-top: 20px;
+  line-height: 1.5;
+  color: var(--txt);
 }
-body:has(> main.yeoul) :is(.course-body, .project-body, .join-info, .exchange > .wrap) > :first-child { grid-column: span 5; }
-body:has(> main.yeoul) :is(.course-body, .project-body, .join-info, .exchange > .wrap) > :last-child { grid-column: span 7; }
-body:has(> main.yeoul) .week-intro { font-size: clamp(16px, 1.25vw, 20px); line-height: 1.6; color: var(--muted); padding-bottom: 24px; }
-body:has(> main.yeoul) .week { border-top: 1px solid var(--line); }
-body:has(> main.yeoul) .week:last-child { border-bottom: 1px solid var(--line); }
-body:has(> main.yeoul) :is(button.week, .project-list button) {
-  width: 100%; display: flex; align-items: center; gap: 18px; text-align: left;
-  font-size: clamp(21px, 1.85vw, 32px); font-weight: 630; letter-spacing: -.05em;
-  min-height: clamp(66px, 9svh, 100px); line-height: 1.32;
+.yeoul .meta i { width: 1px; height: 12px; background: #a3aec4; }
+@keyframes yeoul-arrive {
+  from { transform: translateY(5px); }
+  to { transform: none; }
 }
-body:has(> main.yeoul) .week span { flex: none; white-space: nowrap; width: 50px; font-size: 16px; letter-spacing: 0; font-weight: 600; }
-body:has(> main.yeoul) :is(button.week, .project-list button) svg { margin-left: auto; flex: none; rotate: 90deg; transition: rotate .22s, translate .22s; }
-body:has(> main.yeoul) :is(button.week, .project-list button):is(:hover, [aria-pressed=true]) { color: var(--accent); }
-body:has(> main.yeoul) :is(button.week, .project-list button)[aria-pressed=true] svg { rotate: 45deg; }
-body:has(> main.yeoul) .project-heading p, body:has(> main.yeoul) .exchange-text > p:not([data-moment]), body:has(> main.yeoul) .join-info p {
-  color: var(--muted); font-size: clamp(17px, 1.28vw, 21px); line-height: 1.68;
+.yeoul h2 { font-weight: 748; font-size: clamp(23px,3.85cqw,35px); letter-spacing: -.05em; line-height: 1.25; text-wrap: balance; }
+.yeoul .voices { padding-block: clamp(23px,3.55cqw,40px); }
+.yeoul .rowhead { display: flex; align-items: baseline; gap: 8px 14px; justify-content: space-between; flex-wrap: wrap; }
+.yeoul .voices:has(:checked) .rowhead span { color: var(--blue); font-weight: 650; }
+.yeoul .rowhead span { font-size: 13px; color: var(--mutedtext); font-weight: 520; }
+.yeoul .choices { margin-top: 14px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.yeoul .choices label {
+  background: #f6f8fc;
+  border: 1.5px solid transparent;
+  border-radius: 14px;
+  cursor: pointer;
+  padding: clamp(13px,2.3cqw,23px);
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  font-size: clamp(15px,2.14cqw,18px);
+  font-weight: 495;
+  line-height: 1.52;
+  color: var(--txt);
+  transition: background .16s,border-color .16s;
 }
-body:has(> main.yeoul) .course-body { align-content: start; margin-top: clamp(30px, 5svh, 70px); }
-body:has(> main.yeoul) .week-list { padding-right: 5%; }
-body:has(> main.yeoul) #lesson { background: #f1f6fd; padding: clamp(24px, 2.6vw, 48px); border-radius: 18px; }
-body:has(> main.yeoul) .lesson-head { display: grid; grid-template-columns: 1fr 24%; align-items: center; gap: 16px; }
-body:has(> main.yeoul) .lesson-stage { color: #084db9; font: 580 16px/1.4 var(--latin); letter-spacing: 0; }
-body:has(> main.yeoul) #lesson h3 { font-size: clamp(24px, 2.05vw, 34px); font-weight: 710; letter-spacing: -.055em; line-height: 1.32; margin-top: 14px; text-wrap: pretty; }
-body:has(> main.yeoul) #lesson p { font-size: clamp(17px, 1.3vw, 21px); line-height: 1.6; margin: 18px 0 24px; }
-body:has(> main.yeoul) #lesson dl > div { display: grid; grid-template-columns: 90px 1fr; gap: 12px; border-top: 1px solid #cbd9ec; padding-top: 15px; margin-top: 15px; font-size: clamp(16px, 1.16vw, 19px); line-height: 1.55; }
-body:has(> main.yeoul) #lesson dt { color: #124eac; font-weight: 680; }
-body:has(> main.yeoul) #lesson dd { color: #35425b; margin: 0; }
-body:has(> main.yeoul) .week-art { position: relative; width: 100%; aspect-ratio: 1; mix-blend-mode: multiply; justify-self: center; overflow: hidden; }
-body:has(> main.yeoul) .week-art img { position: absolute; width: 200%; max-width: none; height: 200%; }
-body:has(> main.yeoul) .week-art img:is([data-week="1"], [data-week="3"]) { left: -100%; }
-body:has(> main.yeoul) .week-art img:is([data-week="2"], [data-week="3"]) { top: -100%; }
-body:has(> main.yeoul) .projects { background: #f1f6fd; }
-body:has(> main.yeoul) .project-heading { display: block; }
-body:has(> main.yeoul) .project-heading p { margin-top: 20px; font-size: clamp(16px, 1.18vw, 20px); }
-body:has(> main.yeoul) .project-body { margin-top: 4svh; }
-body:has(> main.yeoul) .project-list button { border-bottom: 1px solid #cad6e6; font-size: clamp(18px, 1.58vw, 26px); min-height: clamp(56px, 7.8svh, 96px); }
-body:has(> main.yeoul) .project-list .examples-label { display: block; padding-bottom: 16px; border-bottom: 1px solid #cad6e6; font-size: 16px; font-weight: 570; color: var(--muted); }
-body:has(> main.yeoul) .project-link { position: relative; display: block; overflow: hidden; border-radius: 16px; background: white; box-shadow: 0 24px 60px #15345c18; }
-body:has(> main.yeoul) .project-link img { width: 100%; height: auto; transition: scale .55s; }
-body:has(> main.yeoul) .project-link:hover img { scale: 1.025; }
-body:has(> main.yeoul) .project-link span {
-  position: absolute; z-index: 1; bottom: 16px; right: 16px; padding: 10px 18px; display: flex; align-items: center;
-  gap: 8px; font-size: 15px; font-weight: 580; color: white; border-radius: 100px; background: var(--ink);
+.yeoul .choices strong { font-weight: 710; color: var(--ink); }
+.yeoul .choices label:has(input:checked) { border-color: var(--blue); background: #f0f6ff; }
+.yeoul .choices label:has(input:checked) strong { color: #004ecc; }
+.yeoul .choices input {
+  appearance: none;
+  margin: 2px 0 0;
+  flex: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 6px;
+  border: 1.5px solid #91a1ba;
+  background: white;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
 }
-body:has(> main.yeoul) .project-link:hover span { background: var(--accent); }
-body:has(> main.yeoul) .exchange > .wrap { display: grid; grid-template-columns: repeat(12, 1fr); align-items: start; gap: 24px; align-content: center; }
-body:has(> main.yeoul) .exchange-text { padding-right: 10%; }
-body:has(> main.yeoul) .exchange-text > p[data-moment] { font-size: clamp(24px, 2vw, 34px); font-weight: 610; line-height: 1.45; letter-spacing: -.05em; margin: 40px 0 20px; }
-body:has(> main.yeoul) .exchange-text .mo-w:not(.is-on) { color: #687488; }
-body:has(> main.yeoul) .read-journal { display: flex; align-items: center; gap: 14px; margin-top: 44px; min-height: 60px; padding: 16px 0; border-block: 1px solid var(--line); font-size: 16px; font-weight: 560; }
-body:has(> main.yeoul) .read-journal span { color: var(--accent); white-space: nowrap; }
-body:has(> main.yeoul) .read-journal svg { margin-left: auto; flex: none; }
-body:has(> main.yeoul) .read-journal:hover { color: var(--accent); }
-body:has(> main.yeoul) .forum-art { height: min(60svh, 46vw); overflow: hidden; border-radius: 18px; }
-body:has(> main.yeoul) .forum-art img { object-fit: cover; width: 100%; height: 100%; object-position: 43% 50%; transition: scale .6s; }
-body:has(> main.yeoul) .forum-art:hover img { scale: 1.025; }
+.yeoul .choices input:checked { background: var(--blue); border-color: var(--blue); }
+.yeoul .choices input:checked:before {
+  content: "";
+  border: solid white;
+  border-width: 0 2px 2px 0;
+  width: 5px;
+  height: 10px;
+  transform: rotate(43deg) translate(-1px,-1px);
+}
+.yeoul .choices input:focus-visible { outline: 3px solid #317be7; outline-offset: 3px; }
+@media (hover:hover) {
+  .yeoul .choices label:hover { border-color: #8fb3f7; }
+  .yeoul .choices label:hover input { border-color: var(--blue); }
+}
 
-/* Enrollment */
-body:has(> main.yeoul) .closing { background: #edf5ff; }
-body:has(> main.yeoul) .closing > .wrap { justify-content: space-between; gap: 24px; padding-bottom: 72px; }
-body:has(> main.yeoul) .join-info { align-items: start; flex: none; }
-body:has(> main.yeoul) .join-info > div > p { margin: 26px 0 32px; font-size: 20px; }
-body:has(> main.yeoul) .questions details { border-bottom: 1px solid #b9cce6; }
-body:has(> main.yeoul) .questions details:first-child { border-top: 1px solid #b9cce6; }
-body:has(> main.yeoul) .questions summary {
-  list-style: none; display: flex; gap: 16px; justify-content: space-between; align-items: center;
-  min-height: 72px; font-size: clamp(17px, 1.42vw, 24px); font-weight: 600;
-}
-body:has(> main.yeoul) .questions summary::-webkit-details-marker { display: none; }
-body:has(> main.yeoul) .questions summary:hover, body:has(> main.yeoul) .questions details[open] summary { color: var(--accent); }
-body:has(> main.yeoul) .questions summary span { width: 18px; flex: none; height: 2px; background: currentColor; }
-body:has(> main.yeoul) .questions summary span::after { content: ''; display: block; height: 100%; background: currentColor; transform: rotate(90deg); transition: transform .2s; }
-body:has(> main.yeoul) .questions details[open] span::after { transform: none; }
-body:has(> main.yeoul) .questions p { padding-bottom: 20px; }
-body:has(> main.yeoul) .end-mark { font: 670 min(21.5vw, 31svh, 355px)/.92 var(--latin); letter-spacing: -.07em; text-align: left; color: #102648; }
-body:has(> main.yeoul) .end-mark span { color: var(--accent); }
-body:has(> main.yeoul) .end-links { display: flex; align-items: center; gap: 30px; border-top: 1px solid #b9cce6; margin-top: 24px; padding-top: 14px; }
-body:has(> main.yeoul) .end-links span { flex: 1; font: 500 14px var(--latin); letter-spacing: 0; }
-body:has(> main.yeoul) .end-links svg { rotate: -45deg; width: 16px; }
-
-@media (max-width: 1100px) {
-  body:has(> main.yeoul) button.week { gap: 10px; font-size: 18px; }
-  body:has(> main.yeoul) #lesson dl > div { grid-template-columns: 78px 1fr; }
-  body:has(> main.yeoul) .end-mark { font-size: 19vw; }
-  body:has(> main.yeoul) .closing > .wrap { padding-bottom: 56px; }
-  body:has(> main.yeoul) .exchange-text { padding: 0; }
-}
-@media (min-width: 921px) and (max-height: 840px) {
-  body:has(> main.yeoul) .course > .wrap { padding-block: 106px 36px; }
-  body:has(> main.yeoul) #lesson { padding: 24px; }
-  body:has(> main.yeoul) #lesson p { margin: 14px 0; }
-  body:has(> main.yeoul) #lesson dl > div { padding-top: 11px; margin-top: 11px; }
-}
-@media (max-width: 920px) {
-  body:has(> main.yeoul) { --nav: 68px; }
-  body:has(> main.yeoul) .nav__links { display: none; }
-  body:has(> main.yeoul) .nav__links[data-open=true] {
-    display: flex; position: fixed; inset: var(--nav) 0 0; background: white; padding: 32px var(--side);
-    gap: 0; flex-direction: column; overflow: auto;
+/* 두 가지 목표와 4주 과정 */
+.yeoul .pillars { padding: clamp(25px,3.8cqw,40px) var(--edge); background: var(--ink); color: white; position: relative; isolation: isolate; }
+.yeoul .bridge { font-size: clamp(15px,2.3cqw,20px); color: #c6d9ff; font-weight: 600; margin-bottom: 5px; }
+.yeoul .pillars h2 { font-size: clamp(24px,4.1cqw,39px); }
+.yeoul .pillars em { color: #74b5ff; }
+.yeoul .pillars ol { margin-top: clamp(17px,3.1cqw,28px); padding: 0; list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 5%; }
+.yeoul .pillars li { border-top: 1px solid #405272; padding-top: 16px; }
+.yeoul .pillars h3 { display: flex; align-items: center; gap: 10px; color: #a2d0ff; font-size: clamp(17px,2.7cqw,24px); line-height: 1.28; letter-spacing: -.04em; }
+.yeoul .axisIcon { flex: none; width: 1.32em; height: 1.32em; stroke: currentColor; fill: none; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.7; }
+.yeoul .pillars li p { margin-top: 8px; color: #e1eafa; font-size: clamp(14px,2.15cqw,17px); line-height: 1.55; text-wrap: pretty; }
+.yeoul .small-only { display: none; }
+.yeoul .course { padding: clamp(24px,3.7cqw,37px) 0 clamp(20px,3.3cqw,34px); }
+.yeoul .guide { margin: 10px 0 18px; line-height: 1.55; }
+.yeoul .syllabus { border-block: 2px solid var(--ink); }
+.yeoul .axis-row { display: grid; grid-template-columns: 9.8% 37% 1fr; gap: 0; align-items: stretch; }
+.yeoul .axis-row+.axis-row { border-top: 1px solid var(--line); }
+.yeoul .axis-head { color: var(--blue); font-size: clamp(13px,2cqw,16px); font-weight: 695; line-height: 1.4; align-items: center; }
+.yeoul .axis-head span { display: flex; align-items: center; gap: 7px; padding-block: 12px; }
+.yeoul .axis-head span:first-child { color: var(--mutedtext); font-size: 13px; }
+.yeoul .axis-head .axisIcon { width: 20px; height: 20px; }
+.yeoul .axis-head span:last-child, .yeoul .doing { padding-left: 20px; border-left: 1px solid var(--line); }
+.yeoul .axis-head span:nth-child(2), .yeoul .seeing { padding-right: 18px; }
+.yeoul .week h3 { padding: 15px 0 12px; line-height: 1.45; font-size: clamp(14px,2.08cqw,17px); font-variant-numeric: tabular-nums; letter-spacing: -.03em; }
+.yeoul .week h3 span { display: inline-block; white-space: nowrap; }
+.yeoul .week .seeing, .yeoul .week .doing { padding-block: 13px; }
+.yeoul .seeing p { color: var(--ink); font-size: clamp(16px,2.4cqw,20px); font-weight: 625; line-height: 1.48; letter-spacing: -.038em; text-wrap: pretty; }
+.yeoul .doing strong { font-size: clamp(15px,2.25cqw,19px); font-weight: 707; letter-spacing: -.035em; line-height: 1.45; display: block; }
+.yeoul .doing p { margin-top: 4px; color: var(--txt); font-size: clamp(14px,2cqw,16px); line-height: 1.54; text-wrap: pretty; }
+.yeoul .mobile-axis { display: none; }
+.yeoul .week { transition: background-color .18s; }
+.yeoul .week.match { background: var(--pale); }
+.yeoul .week.match h3 span { background: var(--blue); color: #fff; border-radius: 6px; padding: 2px 7px; margin-top: -2px; }
+.yeoul .week.match strong { color: #004ccd; }
+.yeoul .talk { background: var(--pale); margin-top: 15px; padding: 14px 17px; border-radius: 12px; }
+.yeoul .talk strong { color: #004cd4; font-size: clamp(16px,2.45cqw,20px); font-weight: 710; letter-spacing: -.035em; }
+.yeoul .talk p { margin-top: 5px; font-size: clamp(14px,2.07cqw,16px); line-height: 1.57; text-wrap: pretty; }
+@container (max-width:700px) {
+  .yeoul .apply { align-items: stretch; flex-direction: column; gap: 15px; }
+  .yeoul .hero .meta { gap: 4px 7px; }
+  .yeoul .pillars ol { display: block; }
+  .yeoul .pillars li { padding: 16px 0; }
+  .yeoul .pillars li:last-child { padding-bottom: 0; }
+  .yeoul .pillars li p { margin-top: 6px; font-size: 15px; }
+  .yeoul .axis-head { display: none; }
+  .yeoul .week { display: grid; grid-template-columns: 1fr; padding: 17px 0; gap: 9px; }
+  .yeoul .week h3 { padding: 0; color: var(--blue); font-size: 15px; }
+  .yeoul .axis-row.week:first-of-type { border-top: 0; }
+  .yeoul .week .seeing, .yeoul .week .doing { display: grid; grid-template-columns: 48px minmax(0,1fr); gap: 8px; padding: 0; border: 0; }
+  .yeoul .mobile-axis {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    line-height: 1.45;
+    font-size: 13px;
+    color: var(--mutedtext);
+    font-weight: 670;
+    align-self: start;
+    padding-top: 2px;
   }
-  html:has(body > .nav .nav__links[data-open=true]) { overflow: hidden; }
-  body:has(> main.yeoul) .nav__links a { min-height: 62px; font-size: 24px; border-bottom: 1px solid var(--line); }
-  body:has(> main.yeoul) .member { margin-left: auto; font-size: 14px; padding-inline: 16px; }
-  body:has(> main.yeoul) .menu-toggle { width: 44px; height: 44px; margin: 0 -9px 0 10px; display: grid; place-content: center; gap: 6px; }
-  body:has(> main.yeoul) .menu-toggle span { width: 23px; height: 2px; background: currentColor; transition: transform .2s; }
-  body:has(> main.yeoul) .menu-toggle[aria-expanded=true] span:first-child { transform: translateY(4px) rotate(45deg); }
-  body:has(> main.yeoul) .menu-toggle[aria-expanded=true] span:last-child { transform: translateY(-4px) rotate(-45deg); }
-  body:has(> main.yeoul) .hero .wrap { padding-block: calc(var(--nav) + 44px) 48px; }
-  body:has(> main.yeoul) .hero-text { grid-template-columns: minmax(0, 1fr); gap: 52px; }
-  body:has(> main.yeoul) h1 { font-size: min(8.8vw, 7.1svh); }
-  body:has(> main.yeoul) .downlink { display: none; }
-  body:has(> main.yeoul) .project-body, body:has(> main.yeoul) .course-body, body:has(> main.yeoul) .exchange > .wrap, body:has(> main.yeoul) .join-info { display: flex; flex-direction: column; align-items: stretch; justify-content: center; gap: 32px; }
-  body:has(> main.yeoul) .lesson-head { grid-template-columns: 1fr min(24%, 116px); }
-  body:has(> main.yeoul) .week-list { width: 100%; padding: 0; }
-  body:has(> main.yeoul) .course-body { justify-content: start; }
-  body:has(> main.yeoul) :is(.course,.projects) > .wrap { padding-block: 100px 44px; }
-  body:has(> main.yeoul) :is(.course-body,.project-body) { margin-top: 24px; gap: 24px; }
-  body:has(> main.yeoul) .week-list > div { display: grid; grid-template-columns: 1fr 1fr; column-gap: 24px; }
-  body:has(> main.yeoul) button.week { min-height: 60px; font-size: 18px; }
-  body:has(> main.yeoul) .week span { width: 36px; }
-  body:has(> main.yeoul) .week:nth-child(3) { border-bottom: 1px solid var(--line); }
-  body:has(> main.yeoul) .project-list button { min-height: 52px; }
-  body:has(> main.yeoul) .forum-art { height: 38svh; }
-  body:has(> main.yeoul) .exchange-text { padding-right: 0; }
-  body:has(> main.yeoul) .exchange-text > p[data-moment], body:has(> main.yeoul) .read-journal { margin-top: 24px; }
-  body:has(> main.yeoul) .join-info { gap: 6svh; }
-  body:has(> main.yeoul) .questions summary { min-height: 66px; }
-  body:has(> main.yeoul) .end-mark { font-size: 19vw; }
+  .yeoul .mobile-axis svg { width: 16px; height: 16px; }
+  .yeoul .seeing p { font-size: 16px; }
+  .yeoul .doing strong { font-size: 16px; }
+  .yeoul .doing p { font-size: 14px; }
+  .yeoul .week.match { background: transparent; }
+  .yeoul .week.match .mobile-axis { color: var(--blue); }
+  .yeoul .week.match h3 span { margin-top: 0; }
 }
-@media (max-width: 640px) {
-  body:has(> main.yeoul) { --side: 6vw; --nav: 64px; }
-  body:has(> main.yeoul) .wordmark { font-size: 21px; }
-  body:has(> main.yeoul) .symbol { scale: .83; margin: 0 4px 0 -3px; }
-  body:has(> main.yeoul) .member { background: transparent; color: var(--ink); padding: 0; gap: 5px; }
-  body:has(> main.yeoul) .member:hover { background: white; color: var(--accent); }
-  body:has(> main.yeoul) .menu-toggle { margin-left: 12px; }
-  body:has(> main.yeoul) .hero .wrap { padding-block: calc(var(--nav) + 34px) 28px; }
-  body:has(> main.yeoul) .hero-text { gap: 42px; }
-  body:has(> main.yeoul) .program { font-size: 14px; gap: 10px; margin-bottom: 22px; }
-  body:has(> main.yeoul) .program i { height: 13px; width: 21px; background-size: 8px; }
-  body:has(> main.yeoul) h1 { font-size: min(12.25vw, 7.2svh); }
-  body:has(> main.yeoul) .hero__lead { font-size: clamp(14px, 4.1vw, 18px); margin-top: 18px; }
-  body:has(> main.yeoul) .hero__text { width: 100%; }
-  body:has(> main.yeoul) .btn-row { margin-top: 27px; gap: 8px; }
-  body:has(> main.yeoul) .btn { font-size: clamp(14px, 3.9vw, 17px); min-height: 50px; padding-inline: 4.6vw; gap: 7px; }
-  body:has(> main.yeoul) .btn-row :is(.btn, .watch) { padding-inline: 0; flex: 1; }
-  body:has(> main.yeoul) .watch { gap: 6px; font-size: clamp(14px, 3.9vw, 17px); }
-  body:has(> main.yeoul) .watch svg { width: 24px; height: 24px; padding: 5px; }
-  body:has(> main.yeoul) h2 { font-size: min(8.7vw, 46px); }
-  body:has(> main.yeoul) :is(.section, .closing) > .wrap { padding-block: calc(var(--nav) + 32px) 48px; }
-  body:has(> main.yeoul) .project-body, body:has(> main.yeoul) .course-body { margin-top: 24px; gap: 24px; }
-  body:has(> main.yeoul) .course > .wrap { padding-bottom: 28px; }
-  body:has(> main.yeoul) .course-body { gap: 16px; margin-top: 18px; }
-  body:has(> main.yeoul) .week-list > div { display: block; }
-  body:has(> main.yeoul) .week:nth-child(3) { border-bottom: 0; }
-  body:has(> main.yeoul) .week-intro { font-size: 16px; padding-bottom: 12px; }
-  body:has(> main.yeoul) button.week { font-size: clamp(16px, 4.65vw, 22px); min-height: 54px; gap: 8px; }
-  body:has(> main.yeoul) .week span { width: 34px; font-size: 14px; }
-  body:has(> main.yeoul) #lesson { padding: 22px 18px; }
-  body:has(> main.yeoul) .lesson-head { grid-template-columns: 1fr 23%; gap: 8px; }
-  body:has(> main.yeoul) #lesson h3 { font-size: 21px; margin-top: 8px; }
-  body:has(> main.yeoul) #lesson p { font-size: 16px; margin: 14px 0 18px; }
-  body:has(> main.yeoul) #lesson dl > div { display: block; margin-top: 12px; padding-top: 12px; }
-  body:has(> main.yeoul) #lesson dt { margin-bottom: 4px; }
-  body:has(> main.yeoul) .course h2 { font-size: 7.6vw; }
-  body:has(> main.yeoul) .project-heading p, body:has(> main.yeoul) .exchange-text > p:not([data-moment]), body:has(> main.yeoul) .questions p { font-size: 16px; }
-  body:has(> main.yeoul) .project-list .examples-label { padding-bottom: 9px; }
-  body:has(> main.yeoul) .project-list button { min-height: 48px; font-size: 17px; }
-  body:has(> main.yeoul) .project-link { border-radius: 10px; }
-  body:has(> main.yeoul) .project-link span { font-size: 14px; bottom: 9px; right: 9px; padding: 6px 12px; }
-  body:has(> main.yeoul) .exchange-text > p[data-moment] { font-size: 21px; }
-  body:has(> main.yeoul) .forum-art { height: 31svh; }
-  body:has(> main.yeoul) .read-journal { font-size: 15px; gap: 10px; }
-  body:has(> main.yeoul) .join-info > div > p { font-size: 18px; margin: 19px 0 24px; }
-  body:has(> main.yeoul) .join-info .btn { width: 100%; }
-  body:has(> main.yeoul) .questions summary { min-height: 62px; }
-  body:has(> main.yeoul) .closing > .wrap { padding-bottom: 16px; }
-  body:has(> main.yeoul) .end-links { gap: 14px; flex-wrap: wrap; padding-top: 4px; }
-  body:has(> main.yeoul) .end-links a { min-width: 44px; font-size: 14px; gap: 2px; }
-  body:has(> main.yeoul) .end-links span { flex: 0 0 100%; margin-top: 12px; }
+@container (max-width:610px) {
+  .yeoul .top { min-height: 58px; }
+  .yeoul .logotype strong { font-size: 28px; }
+  .yeoul .logotype { gap: 9px; }
+  .yeoul .logotype span { font-size: 13px; padding-left: 9px; }
+  .yeoul .top a { font-size: 13px; }
+  .yeoul .hero { padding-top: 18px; padding-bottom: 35px; }
+  .yeoul .hero img {
+    width: 80%;
+    object-position: 81% bottom;
+    mask-image: linear-gradient(90deg,transparent 4%,#000 83%),linear-gradient(180deg,transparent 16%,#000 95%);
+    mask-composite: intersect;
+  }
+  .yeoul h1 { font-size: clamp(25px,7.9cqw,41px); }
+  .yeoul .hero .meta {
+    font-size: 13px;
+    gap: 4px 7px;
+    display: inline-flex;
+    background: rgba(255,255,255,.92);
+    margin: 15px 0 0 -5px;
+    padding: 4px 5px;
+    border-radius: 6px;
+  }
+  .yeoul .choices { grid-template-columns: 1fr; gap: 7px; margin-top: 15px; }
+  .yeoul .choices label { font-size: 15px; gap: 11px; padding: 12px 14px; }
+  .yeoul .choices input { height: 18px; width: 18px; }
+  .yeoul .rowhead span { font-size: 12px; }
+  .yeoul .rowhead { gap: 6px; }
+  .yeoul .small-only { display: block; }
+  .yeoul .pillars h2 { font-size: clamp(22px,6.1cqw,30px); }
+  .yeoul .guide { font-size: 15px; margin: 11px 0 18px; }
+  .yeoul .talk { padding: 17px; }
+  .yeoul .org { font-size: 12px; }
+  .yeoul .org span:last-child { display: none; }
+  .yeoul .proof>summary, .yeoul .beginner summary { font-size: 14px; }
+  .yeoul .records { grid-template-columns: 1fr; gap: 0; }
+  .yeoul .records a { min-height: 46px; }
+  .yeoul .content { grid-template-columns: 1fr; gap: 18px; }
+  .yeoul .content .case-story, .yeoul .content .demo { grid-column: 1; grid-row: auto; }
+  .yeoul .content .demo { grid-row: 1; }
+  .yeoul .samplecards b { font-size: clamp(12px,3.7cqw,16px); }
+  .yeoul .samplecards>div { aspect-ratio: auto; padding: 8px; }
+  .yeoul .samplecards span { font-size: 10px; }
+  .yeoul .samplecards svg { max-height: 39px; }
+  .yeoul .practice .case { padding: 0 10px 15px; }
+  .yeoul .practice .demo { padding: 12px; }
 }
-@media (max-width: 360px) and (max-height: 720px) {
-  body:has(> main.yeoul) .hero .wrap { padding-block: calc(var(--nav) + 24px) 18px; }
-  body:has(> main.yeoul) .hero-text { gap: 28px; }
-  body:has(> main.yeoul) .program { margin-bottom: 14px; }
-  body:has(> main.yeoul) .btn-row { margin-top: 18px; }
-  body:has(> main.yeoul) .course { min-height: 200svh; }
-  body:has(> main.yeoul) .course-body { justify-content: space-evenly; }
+@container (max-width:355px) {
+  .yeoul .hero .meta { font-size: 12px; }
+  .yeoul .rowhead h2 { font-size: 21px; }
+  .yeoul .choices label { padding: 11px; }
+  .yeoul .samplecards>div { padding: 6px; }
+  .yeoul .samplecards span { font-size: 9px; }
 }
-@media (prefers-reduced-motion: reduce) {
-  body:has(> main.yeoul) *, body:has(> main.yeoul) *::before, body:has(> main.yeoul) *::after { animation: none !important; transition: none !important; }
-  body:has(> main.yeoul) :is(.btn, .member, .read-journal):hover svg { translate: none; }
-  body:has(> main.yeoul) .project-link:hover img, body:has(> main.yeoul) .forum-art:hover img { scale: 1; }
-  body:has(> main.yeoul) .watch:hover { transform: none; }
+
+/* 자동화 루프 예시 */
+.yeoul .loops { padding: clamp(29px,4.4cqw,44px) 0 7px; }
+.yeoul .loops .kicker { margin-bottom: 10px; display: flex; align-items: center; gap: 7px; font-weight: 690; letter-spacing: -.012em; }
+.yeoul .loops .kicker svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.yeoul .loops h2 { margin: 0 0 clamp(17px,2.8cqw,26px); line-height: 1.28; }
+.yeoul .loop { border-top: 1px solid var(--line); }
+.yeoul .loop:last-child { border-bottom: 1px solid var(--line); }
+.yeoul .loop summary {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 48px minmax(0,1fr) 22px;
+  column-gap: 16px;
+  padding: 18px 0;
+  cursor: pointer;
+  list-style: none;
 }
+.yeoul .loop summary::-webkit-details-marker { display: none; }
+.yeoul .loop summary strong { display: block; font-size: clamp(17px,2.6cqw,22px); letter-spacing: -.036em; line-height: 1.33; font-weight: 715; }
+.yeoul .loop summary small {
+  display: block;
+  font-size: clamp(14px,2.06cqw,16px);
+  font-weight: 475;
+  color: var(--txt);
+  line-height: 1.46;
+  margin-top: 4px;
+  letter-spacing: -.02em;
+  text-wrap: pretty;
+}
+.yeoul .loop .concept { width: 48px; height: 48px; display: block; align-self: start; }
+.yeoul .loop .expand {
+  width: 20px;
+  height: 20px;
+  color: var(--blue);
+  transition: transform .18s;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.yeoul .loop[open] .expand { transform: rotate(180deg); }
+.yeoul .loop[open] summary strong, .yeoul .loop summary:hover strong { color: var(--blue); }
+.yeoul .loop dl { padding: 0 22px 20px 64px; }
+.yeoul .loop dl div { display: grid; grid-template-columns: 6.1em minmax(0,1fr); gap: 10px; font-size: clamp(14px,2.02cqw,16px); line-height: 1.53; }
+.yeoul .loop dl div+div { margin-top: 8px; }
+.yeoul .loop dt { color: #004fcc; font-weight: 685; }
+.yeoul .loop dd { font-weight: 460; color: var(--txt); text-wrap: pretty; }
+.yeoul .loop .link { margin-top: 1px; min-height: 44px; display: flex; width: fit-content; }
+@container (max-width:545px) {
+  .yeoul .loop summary { grid-template-columns: 37px minmax(0,1fr) 18px; gap: 10px; padding: 16px 0; }
+  .yeoul .loop .concept { width: 37px; height: 37px; }
+  .yeoul .loop .expand { width: 17px; }
+  .yeoul .loop dl { padding: 0 0 17px 0; }
+  .yeoul .loop dl div { grid-template-columns: 5.4em minmax(0,1fr); gap: 8px; }
+  .yeoul .loop dl div+div { margin-top: 10px; }
+  .yeoul .loop dt, .yeoul .loop dd { letter-spacing: -.02em; }
+  .yeoul .loop .link { margin-left: 0; }
+  .yeoul .loops h2 { font-size: clamp(22px,6.1cqw,28px); }
+}
+
+/* 교육이 끝난 후, 우리의 모습 */
+.yeoul .blueprint { background: #09152a; color: #fff; margin: 0 0 22px; overflow: hidden; border-radius: 15px; }
+.yeoul .blueprint-open { display: block; width: 100%; position: relative; cursor: zoom-in; }
+.yeoul .blueprint-open:focus-visible { outline-offset: -4px; }
+.yeoul .blueprint-open img { display: block; width: 100%; height: auto; }
+.yeoul .blueprint-open>.enlarge {
+  position: absolute;
+  bottom: 12px;
+  right: 12px;
+  display: grid;
+  place-items: center;
+  background: #05142bd6;
+  border: 1px solid #ffffff80;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  transition: background .2s;
+}
+.yeoul .blueprint-open:hover>.enlarge { background: var(--blue); }
+.yeoul .blueprint svg, .yeoul .art-view svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8;
+  width: 20px;
+  height: 20px;
+}
+.yeoul .blueprint figcaption { padding: 17px 21px 19px; letter-spacing: -.015em; line-height: 1.58; text-wrap: pretty; }
+.yeoul .blueprint figcaption strong { display: block; font-size: clamp(15px,2.38cqw,20px); letter-spacing: -.03em; line-height: 1.4; }
+.yeoul .blueprint figcaption span { display: block; color: #c6d6f2; font-size: clamp(13px,2.1cqw,16px); margin-top: 5px; }
+.yeoul .command-map { display: block; position: relative; width: 100%; container-type: inline-size; isolation: isolate; }
+.yeoul .command-map img { width: 100%; height: auto; display: block; }
+.yeoul .workmark {
+  position: absolute;
+  transform: translate(-50%,-50%);
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  gap: .34em;
+  font-size: clamp(11px,3.14cqw,27px);
+  line-height: 1.2;
+  letter-spacing: -.028em;
+  font-weight: 685;
+  color: white;
+  padding: .27em .55em .29em;
+  border-radius: .5em;
+  box-shadow: inset 0 0 0 1px #77cfff66,0 2px 10px #000b;
+  background: #031227f7;
+}
+.yeoul .workmark.hub {
+  font-weight: 770;
+  letter-spacing: -.045em;
+  font-size: clamp(12px,3.48cqw,32px);
+  padding: .33em .75em;
+  background: #f4fbff;
+  color: #002f83;
+  border-radius: 3em;
+  box-shadow: 0 0 .85em #00aaff80,0 3px .5em #000b;
+}
+.yeoul .hub::before {
+  content: "";
+  width: .45em;
+  height: .45em;
+  display: block;
+  background: #005cff;
+  border-radius: 50%;
+  box-shadow: 0 0 0 .13em #c8eaff;
+  margin-right: .16em;
+}
+.yeoul .command-map .signals { width: 100%; height: 100%; position: absolute; inset: 0; pointer-events: none; overflow: visible; }
+.yeoul .signals path {
+  stroke: white;
+  stroke-linecap: round;
+  stroke-width: 8;
+  stroke-dasharray: 13 112;
+  stroke-dashoffset: 16;
+  filter: drop-shadow(0 0 6px #31cfff);
+  opacity: 0;
+}
+.yeoul .blueprint-open.active .signals path { animation: yeoul-dispatch 1.55s ease-in-out 2; }
+@keyframes yeoul-dispatch {
+  0% { stroke-dashoffset: 16; opacity: 0; }
+  15%, 65% { opacity: .98; }
+  84%, 100% { stroke-dashoffset: -99; opacity: 0; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .yeoul .signals { display: none; }
+}
+.yeoul .art-view {
+  box-sizing: border-box;
+  padding: 0;
+  margin: auto;
+  border: 0;
+  background: #071227;
+  color: white;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  overflow: hidden;
+}
+.yeoul .art-view[open] { display: grid; grid-template-rows: auto minmax(0,1fr); }
+.yeoul .art-view::backdrop { background: #071227; }
+html:has(.yeoul dialog[open]) { overflow: hidden; }
+.yeoul .art-toolbar { padding: 6px 12px 6px 18px; display: flex; align-items: center; gap: 10px; }
+.yeoul .art-toolbar b { margin-right: auto; letter-spacing: -.035em; font-size: 16px; }
+.yeoul .art-toolbar button {
+  color: white;
+  min-width: 44px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  font-weight: 600;
+  font-size: 14px;
+  border-radius: 8px;
+}
+.yeoul .art-toolbar button:hover { background: #1e3454; }
+.yeoul .art-viewport { overflow: auto; overscroll-behavior: contain; display: grid; align-items: center; justify-items: center; container-type: size; }
+.yeoul .art-viewport .command-map { width: min(100cqw,80cqh,1122px); }
+.yeoul .art-viewport.enlarged .command-map { width: min(1122px,184cqw); }
+.yeoul .art-viewport.enlarged { justify-items: start; }
+.yeoul .art-viewport.enlarged .command-map { margin-inline: auto; }
+@container (max-width:545px) {
+  .yeoul .blueprint { margin-inline: calc(0px - var(--edge)); border-radius: 0; margin-bottom: 16px; }
+  .yeoul .blueprint-open>.enlarge { width: 33px; height: 33px; bottom: 9px; right: 10px; }
+  .yeoul .blueprint figcaption { padding: 14px var(--edge) 17px; }
+}
+
+/* 영상과 사이트 이동 */
+.yeoul .top nav, .yeoul .utility, .yeoul .top .watch { display: flex; align-items: center; }
+.yeoul .top nav, .yeoul .utility { gap: clamp(12px,2.7cqw,24px); }
+.yeoul .top .watch { min-height: 44px; gap: 5px; color: var(--txt); font-size: 14px; font-weight: 620; }
+.yeoul .top .watch svg { width: 21px; height: 21px; padding: 4px; border: 1.4px solid currentColor; border-radius: 50%; }
+.yeoul .top .watch:hover, .yeoul .utility a:hover { color: var(--blue); }
+.yeoul .utility { justify-content: flex-end; font-size: 13px; color: var(--mutedtext); font-weight: 600; }
+.yeoul .utility a { display: inline-flex; align-items: center; min-height: 44px; }
+@container (max-width:610px) {
+  .yeoul .top .watch { font-size: 13px; }
+}
+@container (max-width:390px) {
+  .yeoul .top .watch { font-size: 0; gap: 0; width: 36px; justify-content: center; }
+  .yeoul .top .watch svg { width: 24px; height: 24px; }
+  .yeoul .top nav { gap: 6px; }
+}
+.yeoul #film { position: fixed; inset: 0; margin: auto; width: min(1024px,90vw,148svh); padding: 0; border: 0; overflow: visible; background: #091328; }
+.yeoul #film::backdrop { background: rgb(4 12 26 / .86); }
+.yeoul #film video { display: block; width: 100%; aspect-ratio: 16 / 9; }
+.yeoul #film button { position: absolute; right: 0; bottom: 100%; width: 48px; height: 48px; font-size: 34px; line-height: 1; color: white; }
