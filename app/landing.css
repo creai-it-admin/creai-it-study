@@ -456,7 +456,7 @@ main.yeoul {
 .yeoul .loops { padding: clamp(29px,4.4cqw,44px) 0 7px; }
 .yeoul .loops .kicker { margin-bottom: 10px; display: flex; align-items: center; gap: 7px; font-weight: 690; letter-spacing: -.012em; }
 .yeoul .loops .kicker svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
-.yeoul .loops h2 { margin: 0 0 clamp(17px,2.8cqw,26px); line-height: 1.28; }
+.yeoul .loops h2 { line-height: 1.28; }
 .yeoul .loop { border-top: 1px solid var(--line); }
 .yeoul .loop:last-child { border-bottom: 1px solid var(--line); }
 .yeoul .loop summary {
@@ -513,101 +513,65 @@ main.yeoul {
 }
 
 /* 교육이 끝난 후, 우리의 모습 */
-.yeoul .blueprint { background: #09152a; color: #fff; margin: 0 0 22px; overflow: hidden; border-radius: 15px; }
-.yeoul .blueprint-open { display: block; width: 100%; position: relative; cursor: zoom-in; }
-.yeoul .blueprint-open:focus-visible { outline-offset: -4px; }
-.yeoul .blueprint-open img { display: block; width: 100%; height: auto; }
-.yeoul .blueprint-open>.enlarge {
+.yeoul .blueprint-intro { margin: 9px 0 19px; text-wrap: balance; }
+.yeoul .blueprint-open {
+  position: relative;
+  display: block;
+  width: 100%;
+  overflow: hidden;
+  margin-bottom: 26px;
+  border-radius: 15px;
+  cursor: zoom-in;
+  background: #eff5ff;
+}
+.yeoul .blueprint-open img {
+  display: block;
+  width: 100%;
+  height: auto;
+  transition: transform .5s cubic-bezier(.2,.8,.2,1);
+}
+.yeoul .blueprint-open .enlarge {
   position: absolute;
-  bottom: 12px;
-  right: 12px;
+  left: 12px;
+  top: 12px;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
   display: grid;
   place-items: center;
-  background: #05142bd6;
-  border: 1px solid #ffffff80;
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  transition: background .2s;
+  color: var(--ink);
+  background: white;
+  border: 1px solid var(--line);
+  transition: color .16s, background-color .16s;
 }
-.yeoul .blueprint-open:hover>.enlarge { background: var(--blue); }
-.yeoul .blueprint svg, .yeoul .art-view svg {
+.yeoul .blueprint-open svg, .yeoul .art-view svg {
+  width: 19px;
+  height: 19px;
   fill: none;
   stroke: currentColor;
+  stroke-width: 1.8;
   stroke-linecap: round;
   stroke-linejoin: round;
-  stroke-width: 1.8;
-  width: 20px;
-  height: 20px;
 }
-.yeoul .blueprint figcaption { padding: 17px 21px 19px; letter-spacing: -.015em; line-height: 1.58; text-wrap: pretty; }
-.yeoul .blueprint figcaption strong { display: block; font-size: clamp(15px,2.38cqw,20px); letter-spacing: -.03em; line-height: 1.4; }
-.yeoul .blueprint figcaption span { display: block; color: #c6d6f2; font-size: clamp(13px,2.1cqw,16px); margin-top: 5px; }
-.yeoul .command-map { display: block; position: relative; width: 100%; container-type: inline-size; isolation: isolate; }
-.yeoul .command-map img { width: 100%; height: auto; display: block; }
-.yeoul .workmark {
-  position: absolute;
-  transform: translate(-50%,-50%);
-  white-space: nowrap;
-  display: flex;
-  align-items: center;
-  gap: .34em;
-  font-size: clamp(11px,3.14cqw,27px);
-  line-height: 1.2;
-  letter-spacing: -.028em;
-  font-weight: 685;
-  color: white;
-  padding: .27em .55em .29em;
-  border-radius: .5em;
-  box-shadow: inset 0 0 0 1px #77cfff66,0 2px 10px #000b;
-  background: #031227f7;
+@media (hover: hover) {
+  @media (prefers-reduced-motion: no-preference) {
+    .yeoul .blueprint-open:hover img { transform: scale(1.02); }
+  }
+  .yeoul .blueprint-open:hover .enlarge { color: white; background: var(--blue); }
 }
-.yeoul .workmark.hub {
-  font-weight: 770;
-  letter-spacing: -.045em;
-  font-size: clamp(12px,3.48cqw,32px);
-  padding: .33em .75em;
-  background: #f4fbff;
-  color: #002f83;
-  border-radius: 3em;
-  box-shadow: 0 0 .85em #00aaff80,0 3px .5em #000b;
+@container (max-width: 545px) {
+  .yeoul .blueprint-intro { font-size: 15px; margin-bottom: 14px; }
+  .yeoul .blueprint-open { border-radius: 10px; margin-bottom: 20px; }
+  .yeoul .blueprint-open .enlarge { top: 5px; left: 5px; width: 28px; height: 28px; }
+  .yeoul .blueprint-open svg { width: 15px; height: 15px; }
 }
-.yeoul .hub::before {
-  content: "";
-  width: .45em;
-  height: .45em;
-  display: block;
-  background: #005cff;
-  border-radius: 50%;
-  box-shadow: 0 0 0 .13em #c8eaff;
-  margin-right: .16em;
-}
-.yeoul .command-map .signals { width: 100%; height: 100%; position: absolute; inset: 0; pointer-events: none; overflow: visible; }
-.yeoul .signals path {
-  stroke: white;
-  stroke-linecap: round;
-  stroke-width: 8;
-  stroke-dasharray: 13 112;
-  stroke-dashoffset: 16;
-  filter: drop-shadow(0 0 6px #31cfff);
-  opacity: 0;
-}
-.yeoul .blueprint-open.active .signals path { animation: yeoul-dispatch 1.55s ease-in-out 2; }
-@keyframes yeoul-dispatch {
-  0% { stroke-dashoffset: 16; opacity: 0; }
-  15%, 65% { opacity: .98; }
-  84%, 100% { stroke-dashoffset: -99; opacity: 0; }
-}
-@media (prefers-reduced-motion:reduce) {
-  .yeoul .signals { display: none; }
-}
+html:has(.yeoul dialog[open]) { overflow: hidden; }
 .yeoul .art-view {
-  box-sizing: border-box;
   padding: 0;
   margin: auto;
   border: 0;
-  background: #071227;
-  color: white;
+  background: #eff5ff;
+  color: var(--ink);
   width: 100%;
   height: 100%;
   max-width: none;
@@ -615,33 +579,30 @@ main.yeoul {
   overflow: hidden;
 }
 .yeoul .art-view[open] { display: grid; grid-template-rows: auto minmax(0,1fr); }
-.yeoul .art-view::backdrop { background: #071227; }
-html:has(.yeoul dialog[open]) { overflow: hidden; }
-.yeoul .art-toolbar { padding: 6px 12px 6px 18px; display: flex; align-items: center; gap: 10px; }
-.yeoul .art-toolbar b { margin-right: auto; letter-spacing: -.035em; font-size: 16px; }
+.yeoul .art-view::backdrop { background: #eff5ff; }
+.yeoul .art-toolbar {
+  padding: 6px 12px 6px 18px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: white;
+  border-bottom: 1px solid var(--line);
+}
+.yeoul .art-toolbar b { margin-right: auto; letter-spacing: -.035em; font-size: clamp(14px,4vw,16px); }
 .yeoul .art-toolbar button {
-  color: white;
+  flex: none;
   min-width: 44px;
   min-height: 44px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 5px;
+  display: grid;
+  place-items: center;
   font-weight: 600;
   font-size: 14px;
   border-radius: 8px;
 }
-.yeoul .art-toolbar button:hover { background: #1e3454; }
-.yeoul .art-viewport { overflow: auto; overscroll-behavior: contain; display: grid; align-items: center; justify-items: center; container-type: size; }
-.yeoul .art-viewport .command-map { width: min(100cqw,80cqh,1122px); }
-.yeoul .art-viewport.enlarged .command-map { width: min(1122px,184cqw); }
-.yeoul .art-viewport.enlarged { justify-items: start; }
-.yeoul .art-viewport.enlarged .command-map { margin-inline: auto; }
-@container (max-width:545px) {
-  .yeoul .blueprint { margin-inline: calc(0px - var(--edge)); border-radius: 0; margin-bottom: 16px; }
-  .yeoul .blueprint-open>.enlarge { width: 33px; height: 33px; bottom: 9px; right: 10px; }
-  .yeoul .blueprint figcaption { padding: 14px var(--edge) 17px; }
-}
+.yeoul .art-toolbar button:hover { color: var(--blue); background: var(--pale); }
+.yeoul .art-viewport { overflow: auto; overscroll-behavior: contain; display: flex; container-type: size; }
+.yeoul .art-viewport img { flex: none; margin: auto; width: min(100cqw,176cqh); max-width: none; height: auto; }
+.yeoul .art-viewport.enlarged img { width: min(185cqw,275cqh); }
 
 /* 영상과 사이트 이동 */
 .yeoul .top nav, .yeoul .utility, .yeoul .top .watch { display: flex; align-items: center; }

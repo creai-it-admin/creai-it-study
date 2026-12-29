@@ -1,0 +1,261 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 -34 1000 568" fill="none">
+  <title>여울의 작업실</title>
+  <desc>헤드폰을 쓴 사람의 책상에서 세 갈래 선이 뻗어 연구 자료, 영상 필름, 기회가 담긴 편지로 이어진다.</desc>
+  <style>
+    .ink{fill:#10274f}.white{fill:#fff}.blue{fill:#0659ec}.tint{fill:#c0d8ff}.shade{fill:#083bab}
+    .line{stroke:#10274f;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
+    .fine{stroke-width:2.1}.wire{stroke:#0659ec;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+    .shine{stroke:white;stroke-width:2.4}.none{stroke:none}
+  </style>
+  <defs>
+    <pattern id="raster" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(30)">
+      <circle cx="2.5" cy="2.5" r="1.25" fill="#0659ec"/>
+    </pattern>
+    <pattern id="lines" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(30)">
+      <path stroke="#10274f" stroke-width="2" d="M0 0V5"/>
+    </pattern>
+    <g id="spark">
+      <path d="M0-15Q1-1 12 0 1 1 0 15-1 1-12 0-1-1 0-15Z" class="blue"/>
+    </g>
+    <g id="paper" class="line">
+      <rect width="134" height="159" rx="3" class="white"/>
+      <path d="M1 8V0H134V159H127V8Z" fill="url(#raster)" class="none"/>
+    </g>
+    <g id="ring">
+      <circle r="7" class="white wire"/>
+      <circle r="3.1" class="blue"/>
+    </g>
+    <g id="check" class="wire">
+      <rect x="-8" y="-8" width="16" height="16" rx="4" class="white"/>
+      <path d="m-3.7 0 2.6 3.1 5.6-6.3"/>
+    </g>
+    <g id="book" class="line">
+      <path d="M114 0H8C-5 0-5 20 8 20H114L114 17Q106 10 114 3Z" fill="currentColor"/>
+      <path d="M25 4H114Q109 10 114 16H25Q19 10 25 4Z" class="white fine"/>
+      <path d="M37 9H104M27 13H74" stroke="#8eb4ec" stroke-width="1.6"/>
+      <path d="M10 4Q6 10 10 16" class="shine"/>
+    </g>
+  </defs>
+  <rect y="-34" width="1000" height="568" fill="#eff5ff"/>
+  <!-- Three paths from a single desk. -->
+  <g class="wire">
+    <path d="M391 342C316 369 219 322 214 239M493 256C472 220 507 204 509 141M621 357C720 384 825 348 816 216" stroke-dasharray="6 9"/>
+    <path d="M351 325C270 322 237 251 248 193M522 258C505 222 558 215 531 135M644 330C738 353 795 307 779 238"/>
+    <path d="m228 302 12 12-17 1M477 218l8-9 4 11M810 327l-5 13-12-5"/>
+  </g>
+  <use xlink:href="#ring" x="276" y="295"/>
+  <use xlink:href="#ring" x="532" y="207"/>
+  <use xlink:href="#ring" x="737" y="327"/>
+  <use xlink:href="#spark" transform="translate(69 151) scale(1.05)"/>
+  <use xlink:href="#spark" transform="translate(306 119) scale(.78)"/>
+  <use xlink:href="#spark" transform="translate(396 178) scale(.65)"/>
+  <use xlink:href="#spark" transform="translate(655 191)"/>
+  <use xlink:href="#spark" transform="translate(918 230) scale(.7)"/>
+  <use xlink:href="#spark" transform="translate(722 38) scale(.75)"/>
+  <g class="wire fine">
+    <path d="M67 210h13m-6-6v12m235-152h12m-6-6v12m409 214h14m-7-7v14M938 124h10m-5-5v10"/>
+    <circle cx="340" cy="44" r="4"/><circle cx="641" cy="28" r="3.5"/><circle cx="324" cy="236" r="3"/>
+  </g>
+  <!-- Research notes and magnifier. -->
+  <g transform="translate(122 72) rotate(-11 76 85)" class="line">
+    <path d="M-22 10V-4M-41 23l-12-8M-10 3l7-14" class="wire"/>
+    <rect x="7" y="14" width="137" height="162" fill="url(#raster)" class="none" transform="rotate(-9 70 86)"/>
+    <use xlink:href="#paper" transform="translate(-9 8) rotate(-10 67 78)"/>
+    <use xlink:href="#paper"/>
+    <path d="M17 19h73M17 29h52" stroke-width="5"/>
+    <path d="M17 49h29m-29 9h29m-29 9h27m-27 9h20m-20 31h98m-98 9h71m-71 9h92m-92 9h55" class="fine"/>
+    <path d="M17 88h27v7H17zm0 52h45v6H17z" class="blue none"/>
+    <g transform="translate(115 74) rotate(-13)">
+      <path d="M28 28l19 19" stroke-width="13"/>
+      <path d="M35 46l12-12 42 39q10 10 0 19-8 7-17-2Z" class="blue"/>
+      <path d="M53 48l25 23" class="shine"/>
+      <circle cx="-2" cy="3" r="47" class="ink"/>
+      <circle r="47" class="white"/>
+      <circle r="40.5" class="tint"/>
+      <path d="M-31 24l35-63A40 40 0 0 1 25-31L-11 38Q-24 33-31 24Z" class="white none"/>
+      <path d="M-30 21l12-21 14 11 12-26 13 8 9-12" class="wire" style="stroke-width:4"/>
+      <circle cx="8" cy="-15" r="4.2" class="white wire"/>
+      <path d="M-31-12Q-25-27-11-31" class="shine"/>
+    </g>
+  </g>
+  <!-- A strip of film, with the wave jumping the frame. -->
+  <g class="line" transform="translate(499 91) rotate(6)">
+    <path d="M-129-45q-30 3-27 35v63q0 23 18 30" class="tint"/>
+    <path d="M-139-39q6 5 8 22V59q0 21-7 24l37 2V-40Z" class="shade"/>
+    <path d="M136-39q28-1 26-23v-18q21 39 3 85L133 30Z" class="tint"/>
+    <path d="M-112-57C-56-78 80-13 150-50V45C89 86-55 22-112 40Z" class="ink"/>
+    <path d="M-104-43q16-3 42 0v67q-23-3-42 0Z" class="tint none"/>
+    <path d="M-105 9l23-33 20 24v24q-12-3-43 1Z" class="blue none"/>
+    <path d="M-53-42C-14-39 27-27 68-25V43C25 40-10 29-53 25Z" class="white none"/>
+    <path d="M-53 14Q-25 12-11-8C-2-21 25-29 44-8Q31-16 23-8C8 9 36 29 68 16V43Q26 39-53 25Z" class="blue none"/>
+    <path d="M-48 20q18-6 32-20M34 22q10 7 26 6" class="shine fine"/>
+    <path d="M77-24q37 2 64-8v66q-24 11-64 9Z" class="tint none"/>
+    <circle cx="121" cy="-7" r="11" class="white none"/>
+    <path d="M77 29l15-15 10 7 19-12 20 10v15q-24 11-64 9Z" class="blue none"/>
+    <path d="M-103-51C-43-61 73-5 141-38M-103 33C-43 23 73 79 141 45" stroke-width="5" stroke-dasharray="4 9" stroke="#fff"/>
+    <path d="M-154-32q18-29 62-25v96q-43 5-46 44-19-3-19-30Z" class="blue"/>
+    <path d="M-146-22q14-20 44-21v66q-28 6-44 23Z" class="white none"/>
+    <path d="M-151-26q8-17 47-24M-149 58q10-16 43-25" class="shine" style="stroke-width:4.5" stroke-dasharray="3 9"/>
+    <circle cx="4" cy="-4" r="31" class="white"/>
+    <path d="M-4-18 18-4-4 10Z" class="blue none"/>
+    <path d="m-16-77-7-13m22 9 1-16m14 19 8-11" class="wire"/>
+  </g>
+  <!-- Opportunity mail and paper plane. -->
+  <g transform="translate(780 181) rotate(10)" class="line">
+    <path d="M-81-23-7-80q6-5 12 0l73 57v88H-81Z" class="blue"/>
+    <rect x="-63" y="-71" width="119" height="113" rx="4" class="white" transform="rotate(-19)"/>
+    <g transform="rotate(-8)">
+      <rect x="-57" y="-66" width="115" height="113" rx="4" class="white"/>
+      <path d="M-40-45H2" class="wire" style="stroke-width:7"/>
+      <path d="M-40-28h76m-76 10h64m-64 10h54m-54 10h71" class="fine"/>
+    </g>
+    <path d="M-81-23 0 28 78-23v88H-81Z" class="tint"/>
+    <path d="M-81 65-8 14q8-6 16 0l70 51Z" class="white"/>
+    <path d="M-75 57-75-9-27 20Z" fill="url(#raster)" class="none"/>
+    <path d="m135-162-170 49 61 18 14 59 15-48Z" class="white"/>
+    <path d="m26-95 109-67-80 78-15 48Z" class="ink"/>
+    <path d="m135-162-29 103-51-25Z" class="blue"/>
+    <path d="M-53-106l-32 14m77-3-33 13m95 35-4 10" class="wire fine"/>
+    <path d="M-57 80h55m-85-6h18" class="wire fine"/>
+  </g>
+  <!-- Desk and monitor -->
+  <g class="line">
+    <path d="M-6 437h1012v100H-6" class="white"/>
+    <path d="M-6 519h1012v18H-6" class="tint"/>
+    <path d="M0 526h1000v8H0" fill="url(#lines)" class="none"/>
+    <path d="M0 462h54m153 31h92m399 7h193m19-42h90" stroke="#99bdf7" class="fine"/>
+    <path d="M349 458h328l78 44H231Z" fill="url(#raster)" class="none"/>
+    <path d="M495 415h68l9 42h-88Z" class="tint"/>
+    <path d="M495 413h68l4 21h-75Z" class="ink"/>
+    <path d="M470 453h115l11 9H459Z" class="white"/>
+    <path d="M459 462h137v4H459Z" class="ink"/>
+    <rect x="349" y="245" width="323" height="182" rx="10" class="ink"/>
+    <rect x="344" y="240" width="323" height="182" rx="10" class="white"/>
+    <rect x="353" y="249" width="305" height="160" rx="4" class="tint"/>
+    <path d="M639 416h12" class="fine"/>
+    <g class="fine">
+      <rect x="370" y="264" width="269" height="129" rx="5" class="white"/>
+      <path d="M370 283h269"/>
+      <g class="blue none">
+        <circle cx="381" cy="274" r="3"/><circle cx="391" cy="274" r="3"/><circle cx="401" cy="274" r="3"/>
+      </g>
+      <path d="M569 301h51m-51 5h36m-36 27h43m-43 5h25m-25 27h33m-33 5h25" stroke-linecap="round"/>
+      <path d="M548 319h73m-73 32h73" stroke="#c0d8ff"/>
+      <use xlink:href="#check" x="553" y="303"/><use xlink:href="#check" x="553" y="335"/>
+      <use xlink:href="#check" x="553" y="367"/>
+      <path d="M386 301h47v64h-47Z" class="blue"/>
+      <path d="M603 348l13 31 5-12 12-4Z" class="blue"/>
+      <path d="M614 346l5-5m-16-2-1-6m-10 14-6-3" class="wire"/>
+    </g>
+  </g>
+  <!-- Folding work light -->
+  <g class="line">
+    <path d="M30 488h115l12 8H18Z" fill="url(#raster)" class="none"/>
+    <path d="M89 478C40 397 30 355 68 339L115 315M83 475C40 488 22 465-3 474" class="fine"/>
+    <path d="m89 480-36-134 117-44m-67 175L68 353l102-39" class="white"/>
+    <path d="m68 353 30 117m-28-123 100-39" class="fine"/>
+    <circle cx="60" cy="348" r="13" class="blue"/>
+    <circle cx="60" cy="348" r="4" class="white fine"/>
+    <path d="M75 481h39l-5-16H82Z" class="tint"/>
+    <path d="M35 488Q38 474 62 474h64q21 1 26 14Z" class="blue"/>
+    <path d="M35 488h117v6H35Z" class="ink"/>
+    <g transform="translate(160 315) rotate(-32)">
+      <path d="M-20 4v-15a20 20 0 0 1 40 0V4" class="blue"/>
+      <circle cy="55" r="15" class="white"/>
+      <path d="M-47 56Q-45 25-27 11Q-24-1 0-1t27 12q18 14 20 45Z" class="blue"/>
+      <path d="M-46 56Q-44 25-25 11q5-11 15-10-19 21-13 55Z" class="shade none"/>
+      <path d="M6 7q17 4 26 29" class="shine"/>
+      <path d="M-50 49h100v9H-50Z" class="white"/>
+      <path d="m-23 23 3-6m3 6 3-6m3 6 3-6" class="fine"/>
+      <path d="m1 78 1 18m19-22 7 12m-47-12-6 12" class="wire"/>
+    </g>
+  </g>
+  <g>
+    <use xlink:href="#book" transform="translate(190 460)" color="#0659ec"/>
+    <use xlink:href="#book" transform="translate(179 440)" color="#c0d8ff"/>
+    <use xlink:href="#book" transform="translate(201 420)" color="#fff"/>
+    <path class="line blue fine" d="M282 431h11v22l-6-6-5 6Z"/>
+  </g>
+  <!-- Paper, tea and pencil pot -->
+  <g class="line">
+    <path d="M733 462h141l35 37-145 5Z" fill="url(#raster)" class="none"/>
+    <path d="M708 462l111-8 39 38-114 9Z" class="tint fine"/>
+    <path d="M715 450l113 4 24 43-112-6Z" class="white fine"/>
+    <path d="M740 462l65 2m-61 4 40 2m-36 4 63 2" class="fine"/>
+    <path d="M797 483l58-15 2 6-60 14-10-1Z" class="blue fine"/>
+    <path d="M743 409q31-12 28 13-2 16-27 17" stroke-width="10"/>
+    <path d="M743 409q31-12 28 13-2 16-27 17" stroke-width="4.2" stroke="#fff"/>
+    <path d="M692 401h58l-4 41q-1 11-10 11h-31q-9 0-9-11Z" class="blue"/>
+    <path d="M699 410l3 27" class="shine"/>
+    <ellipse cx="721" cy="401" rx="29" ry="4.5" class="white"/>
+    <path d="M716 389c-12-10 14-12 1-24m12 24c-6-7 5-10 3-15" class="wire fine"/>
+    <g transform="translate(900 394)">
+      <path d="m-4 9-12-74 11-2L7 10Z" class="tint"/>
+      <path d="m0-52-12 2" class="fine"/>
+      <path d="m-22 23-23-70-1-14 10 11 24 70Z" class="blue"/>
+      <path d="m-44-47 8-3"/>
+      <path d="m13 10 17-69 7-11 2 13L22 9Z" class="white"/>
+      <path d="M29-58l10 2"/>
+      <path d="M-17 15 9-45l9 4-25 58" class="blue"/>
+      <path d="M-39 0h74L27 66H-30Z" class="white"/>
+      <path d="M11 0h23l-8 66H8Z" fill="url(#raster)" class="none"/>
+      <path d="M-37 9h70M-30 56h58" class="fine"/>
+      <path d="M-6 16q1 14 14 17-13 2-14 17-2-15-15-17Q-8 31-6 16Z" class="blue none"/>
+    </g>
+  </g>
+  <!-- The person at the centre -->
+  <g class="line">
+    <path d="M520 478h147l13 21H526Z" class="white"/>
+    <path d="M546 485h117m-109 6h107" stroke-width="4" stroke-dasharray="4 5"/>
+    <path d="M668 450q22-26 12-43t-8-25"/>
+    <path d="M637 463c5-22 27-28 42-12 6 7 9 18 5 24l-56 1Z" class="ink"/>
+    <path d="M622 461c9-4 17-22 25-24l19-1q6 0 6 5 8-1 9 4 5 0 6 5t-3 7q4 8-5 8l-6-6c-5 11-16 15-27 16l-11 10-19-11Z" class="white"/>
+    <path d="m653 444 8-3h11m-13 9 7-4 15-1m3 12-8-5-10 3m7 4-5-1m-36 3 6-4" class="fine"/>
+    <path d="M379 402q-30 5-45 27l-38 61q-13 23 36 24l65-8 110 1 89 6c33 2 44-12 54-35l-27-28-31 15-45-51c-10-10-27-14-56-21Z" class="blue"/>
+    <path d="M622 452l10-6q14 8 25 29l-9 9Z" class="tint"/>
+    <path d="M632 453l-4 3m10 2-5 3m11 1-6 4m10 1-5 4m9 1-5 3" class="fine"/>
+    <path d="M320 474q20-9 24-25l23-16-17 55 43 14-52 10-33-2-11-7 23-4 12-30Z" class="shade none"/>
+    <path d="M545 466l26 9 11-9-14 22 55-14-23 13 23-2-63 23-30-11Z" class="shade none"/>
+    <path d="M599 458l-10 9m-12 12q13-6 20-10m-42 4-16-48m8 41-22-30m-180 32 20-42m-31 52 3-7m274-6 8-5" class="fine"/>
+    <path d="M347 433q8-16 26-18m186 23-11-13m68 38 6-3" class="shine"/>
+    <path d="M378 402l30-12 12-17 64-2q11 4 20 19l17 11-1 65H371Z" class="blue none"/>
+    <path d="M411 380q-6 16-47 26m123-28q11 14 35 22"/>
+    <path d="M417 327l-3 56q32 23 77 0l-5-59Z" class="white"/>
+    <path d="M423 330l-7 52c27 13 41-25 73-17l-2-34Z" fill="url(#lines)" class="none"/>
+    <path d="M414 337q9 44 40 35l35-16-2-27Z" class="ink"/>
+    <path d="M406 380q44 25 88-3l8 14q-49 37-105 1Z" class="tint"/>
+    <path d="M408 387l-3 7m10-4-3 7m10-4-3 8m10-6-3 8m10-6-2 9m9-8-1 9m8-9v10m7-10 1 10m6-11 2 10m5-12 3 9m4-11 4 9m3-12 5 8m2-12 5 7" class="fine"/>
+    <path d="M387 401q11 18 44 22m-49-6 25 16m105-29q-9 17-26 20" class="fine"/>
+    <path d="M376 412q14 6 32 11m105-15-17 18" class="shine"/>
+    <!-- Hair silhouette, headphones and cord -->
+    <path d="M398 313q-14-13-15-33l-8 3q-3-15 10-34l-10 2q-2-13 21-26l-8-4q16-12 39-11l-4-9q20 0 31 9c12-7 25-6 32-1l-6 5c19 1 33 9 41 24l-8-2q16 18 13 42l-7-5q4 25-8 43l-4 12-14 3-4 23-5-9-7 15-4-8c-16 9-24 7-30 7l1-6-14 6-10-12-7 7-4-23-14-5Z" class="ink"/>
+    <g class="fine" stroke="#568df7">
+      <path d="M395 257q2-15 20-22m-24 11q3-10 13-15m-4 39c-1-18 22-20 24-38m-2 20q9-10 10-18m17-2 9 11m-57 65q4 22 23 31m-8-18 12 15m74-45q5-12 3-21m4-19-6-10m-13 70q1 21-10 30m-50 0 8 3"/>
+    </g>
+    <path d="M386 298c-8-54 20-88 66-87 50 0 74 36 66 92" stroke-width="15"/>
+    <path d="M386 298c-8-54 20-88 66-87 50 0 74 36 66 92" class="shine" style="stroke-width:8"/>
+    <path d="M398 235c17-26 66-36 99-7" stroke-width="19"/>
+    <path d="M398 235c17-26 66-36 99-7" stroke="#0659ec" stroke-width="12"/>
+    <path d="M401 229q29-31 83-12" class="shine"/>
+    <g transform="rotate(-10 391 307)">
+      <rect x="380" y="278" width="28" height="58" rx="13" class="ink"/>
+      <rect x="366" y="278" width="33" height="57" rx="15" class="white"/>
+      <rect x="363" y="285" width="24" height="42" rx="12" class="blue"/>
+      <path d="M368 302q-1-10 7-12" class="shine"/>
+    </g>
+    <g transform="rotate(9 514 309)">
+      <rect x="496" y="278" width="26" height="60" rx="13" class="ink"/>
+      <rect x="504" y="279" width="31" height="57" rx="14" class="white"/>
+      <rect x="515" y="286" width="23" height="42" rx="11" class="blue"/>
+      <path d="M531 312q1 10-6 11" class="shine"/>
+    </g>
+    <path d="M375 324c-14 34 25 54-22 96-32 29-14 93-80 80" class="fine"/>
+    <!-- Seat back -->
+    <path d="M333 535l-8-52c-4-31 13-35 34-39 68-10 134-11 192 2 19 4 28 14 25 37l-8 52" class="ink"/>
+    <path d="M338 534l-8-57c-2-16 6-24 21-27q87-17 191 0c19 3 23 13 21 27l-8 57" class="tint"/>
+    <path d="M338 534l-8-57c-2-16 6-24 21-27q87-17 191 0c19 3 23 13 21 27l-8 57" fill="url(#lines)"/>
+    <rect x="426" y="482" width="42" height="95" rx="12" class="ink"/>
+    <path d="M383 486q61 8 127 0" stroke-width="13"/>
+    <path d="M389 485q61 7 115 0" stroke="#5b95ff" class="fine"/>
+  </g>
+</svg>
